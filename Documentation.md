@@ -1,7 +1,7 @@
 # Documentation Index
 
-* Get Started using the powershell cmdlets : [Example cmdlet usage]
+* Get Started using the powershell cmdlets : [[Example cmdlet usage|cmdlets]]
 
-* Some General Q & A [General Q and A]
+* Some General Q & A [[General Q and A|Q and A]]
 
-* Information on [A bit about Security]
+* Information on [[A bit about Security|Security]]
