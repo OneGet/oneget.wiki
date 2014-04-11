@@ -1,4 +1,5 @@
-33 attendees [Video](https://www.youtube.com/watch?v=r0yfCSAGCLM)
+33 attendees 
+[See the Video on Youtube](https://www.youtube.com/watch?v=r0yfCSAGCLM)
 
 Q: is ASP.net going to use it for their web platform installer?
 A: possible. 
