@@ -29,7 +29,7 @@ Very Soon! Plugins can be written in .NET or PowerShell modules, and shortly aft
 ## How will users get my package manager plugin?
 Part of our work with the community is to develop a central hub for plugins that can be dynamically discovered and installed so that they don't have to ship them in-box. Policies will permit consumers to decide which plugins they allow and for what purposes.  
 
-## Whats' the difference between Chocolatey and OneGet ?
+## What's the difference between Chocolatey and OneGet?
 OneGet is designed to be a package-management-manager. It will expose a plugin APIs for third-party  package management systems to plug into it, as well as APIs for applications to access diverse package-management systems without having to code for each one. Chocolatey (the original) does support multiple package types (cygwin, ruby, etc), but isn't designed to support WMI, PowerShell, Native and Managed APIs.
 
 OneGet _includes_  a (new) prototype implementation of the Chocolatey package manager.
