@@ -1,15 +1,15 @@
 A OneGet PackageProvider that is implemented in PowerShell must be written as a module that exposes functions with signatures that match the following:
 
-## AddPackageSource
-### Description:
+### AddPackageSource
+#### Description:
 Adds a (or replaces an existing) package source.
 
 Package Sources are always managed by the PackageProvider. 
 
-### Necessity
+#### Necessity
 This function is required if the `PackageProvider` supports user-specified package sources
 
-### Syntax
+#### Syntax
 ``` c#
 void AddPackageSource(string name, string location, bool trusted, bool validateLocation, Request request)
 ``` 
@@ -25,7 +25,7 @@ function Add-PackageSource {
 } 
 ```
 
-### Parameters
+#### Parameters
 | Parameter | Type | Description |
 | ------- |-------| ---------------------------|
 |`name`|`string`|the name the user is giving to the package source|
@@ -33,12 +33,12 @@ function Add-PackageSource {
 |`trusted`|`bool`|Indicates whether the user trusts packages from this source|
 |`validateLocation`|`bool`|If true, indicates the location should be validated (verified to be an actual workable location) before it is added as a source|
 
-### Response
+#### Response
 If a package source is added or updated, the `PackageProvider` must call `$request.YieldPackageSource( )` with the details regarding the package source
 
-### Return Value
+#### Return Value
 There is no return value from this function.
 
-### Exceptions 
+#### Exceptions 
 If the `PackageProvider` is unable to fulfill add the source, it should throw an exception.
 
