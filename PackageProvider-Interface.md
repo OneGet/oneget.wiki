@@ -1,11 +1,31 @@
 A OneGet `PackageProvider` that is implemented in PowerShell must be written as a module that exposes functions with signatures that match the following:
 
 ## Required Methods
+### Method: GetPackageProviderName
+#### Description
+Returns the name of this `PackageProvider`
+#### Necessity
+This is required. Without this, the `PackageProvider` implementation will not be recognized, and will not load.
+#### Syntax
+``` c#
+string GetPackageProviderName()
+``` 
+
+``` powershell
+function Get-PackageProviderName { } 
+```
+
+#### Return Value
+As `string` representing the name for this package provider. This value is exposed to the user.
+
+#### Exceptions 
+If the `PackageProvider` has a failure, it should throw an exception.
+
 
 ## Optional Methods
 
+### Method: AddPackageSource
 
-### AddPackageSource
 #### Description:
 Adds a (or replaces an existing) package source.
 
