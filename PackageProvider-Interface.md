@@ -1,10 +1,15 @@
-A OneGet PackageProvider that is implemented in PowerShell must be written as a module that exposes functions with signatures that match the following:
+A OneGet `PackageProvider` that is implemented in PowerShell must be written as a module that exposes functions with signatures that match the following:
+
+## Required Methods
+
+## Optional Methods
+
 
 ### AddPackageSource
 #### Description:
 Adds a (or replaces an existing) package source.
 
-Package Sources are always managed by the PackageProvider. 
+Package Sources are always managed by the `PackageProvider`. 
 
 #### Necessity
 This function is required if the `PackageProvider` supports user-specified package sources
