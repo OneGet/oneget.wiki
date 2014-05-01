@@ -1,16 +1,16 @@
 
 * Specifications for  
-  [[PackageProvider Interface|PackageProvider-Interface]] 
-  [[OptionCategory enum|OptionCategory]] 
-  [[InstallationStatus enum|InstallationStatus]] 
+  [[PackageProvider Interface|PackageProvider-Interface]]<br> 
+  [[OptionCategory enum|OptionCategory]]<br> 
+  [[InstallationStatus enum|InstallationStatus]]<br> 
 
 * Managed Languages-specific (C#, etc)  
-  [[Request object|Request-Managed]]
+  [[Request object|Request-Managed]]<br>
 
 * PowerShell-specific  
-[[Request object|Request-PowerShell]] 
-[[Package class|Package-PowerShell]] 
-[[PackageSource class|PackageSource-PowerShell]] 
-[[DynamicOption class|DynamicOption-PowerShell]] 
+  [[Request object|Request-PowerShell]]<br> 
+  [[Package class|Package-PowerShell]]<br>
+  [[PackageSource class|PackageSource-PowerShell]]<br> 
+  [[DynamicOption class|DynamicOption-PowerShell]]<br>
 
 
