@@ -393,7 +393,7 @@ function Get-Options{
 #### Parameters
 | Parameter | Type | Description |
 | ------- |-------| ---------------------------|
-|`category`|`OptionCategory`|the category of options that the host is requesting|
+|`category`|`OptionCategory`|the category of options that the host is requesting (See [[OptionCategory enum|OptionCategory]])|
 
 #### Additional Options
 None.   
