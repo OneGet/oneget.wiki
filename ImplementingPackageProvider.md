@@ -10,7 +10,7 @@
 
 * PowerShell-specific  
   [[Request object|Request-PowerShell]]<br> 
-  [[Package class|Package-PowerShell]]<br>
+  [[SoftwareIdentity class|SoftwareIdentity-PowerShell]]<br>
   [[PackageSource class|PackageSource-PowerShell]]<br> 
   [[DynamicOption class|DynamicOption-PowerShell]]<br>
 

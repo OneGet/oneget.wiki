@@ -181,7 +181,7 @@ Additional options about the request can be retrieved from the `Request` object.
 For each package found, the `PackageProvider` must call `request.YieldPackage( )` with the details regarding the package.
 
 - Powershell-specific  
-Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.Package` object.
+Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.SoftwareIdentity` object.
 
 #### Return Value
 There is no return value from this function. 
@@ -243,7 +243,7 @@ Additional options about the request can be retrieved from the `Request` object.
 For each package found, the `PackageProvider` must call `request.YieldPackage( )` with the details regarding the package.
 
 - Powershell-specific  
-Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.Package` object.
+Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.SoftwareIdentity` object.
 
 #### Return Value
 There is no return value from this function. 
@@ -306,7 +306,7 @@ Additional options about the request can be retrieved from the `Request` object.
 For each package found, the `PackageProvider` must call `request.YieldPackage( )` with the details regarding the package.
 
 - Powershell-specific  
-Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.Package` object.
+Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.SoftwareIdentity` object.
 
 #### Return Value
 There is no return value from this function. 
@@ -360,7 +360,7 @@ Additional options about the request can be retrieved from the `Request` object.
 For each installed package found, the `PackageProvider` must call `request.YieldPackage( )` with the details regarding the package.
 
 - Powershell-specific  
-Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.Package` object.
+Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.SoftwareIdentity` object.
 
 #### Return Value
 There is no return value from this function. 
@@ -529,7 +529,7 @@ function Install-Package{
 For each package installed, the `PackageProvider` must call `request.YieldPackage( )` with the details regarding the package.
 
 - Powershell-specific  
-Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.Package` object.
+Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.SoftwareIdentity` object.
 
 #### Return Value
 There is no return value from this function. 
@@ -578,7 +578,7 @@ function Uninstall-Package{
 For each package removed, the `PackageProvider` must call `request.YieldPackage( )` with the details regarding the package.
 
 - Powershell-specific  
-Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.Package` object.
+Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.SoftwareIdentity` object.
 
 #### Return Value
 There is no return value from this function. 
