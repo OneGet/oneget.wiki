@@ -11,9 +11,18 @@ public class PackageProvider {
 	public bool IsValidPackageSource(string packageSource, Callback c);
 	public bool IsTrustedPackageSource(string packageSource, Callback c);
 
-	public IEnumerable<SoftwareIdentity> FindPackage(string name, string requiredVersion, string minimumVersion, string maximumVersion, Callback c);
- 	public IEnumerable<SoftwareIdentity> FindPackageByUri(Uri u, Callback c);
-	public IEnumerable<SoftwareIdentity> FindPackageByFile(string filename, Callback c);
+	public IEnumerable<SoftwareIdentity> FindPackage(string name, string requiredVersion, string minimumVersion, string maximumVersion, int id, Callback c);
+ 	public IEnumerable<SoftwareIdentity> FindPackageByUri(Uri u, int id, Callback c);
+	public IEnumerable<SoftwareIdentity> FindPackageByFile(string filename, int id, Callback c);
+
+	public IEnumerable<SoftwareIdentity> FindPackages(string[] names, string requiredVersion, string minimumVersion, string maximumVersion, Callback c);
+ 	public IEnumerable<SoftwareIdentity> FindPackageByUris(Uri[] uris, Callback c);
+	public IEnumerable<SoftwareIdentity> FindPackageByFiles(string[] filenames,  Callback c);
+	
+	public int StartFind(Callback c);
+	public IEnumerable<SoftwareIdentity> EndFind(int id, Callback c);
+
+
 	public IEnumerable<SoftwareIdentity> GetPackageDependencies(string fastPath, Callback c);
 	public IEnumerable<SoftwareIdentity> GetInstalledPackages(string name, Callback c);
 

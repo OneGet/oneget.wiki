@@ -8,9 +8,6 @@ public class Request {
 	public PSCredential Credential {get;}
 	public Hashtable Options {get;}
 
-	public void Warning(string message, params object[] args);
-	public void Error(string message, params object[] args);
-	public void Verbose(string message, params object[] args);
 	public int StartProgress(int parentActivityId, string message, params object[] args);
 	public void ReportProgress(int activityId, int progress, string message, params object[] args);
 	public void CompleteProgress(int activityId, bool isSuccessful);
@@ -28,6 +25,21 @@ public class Request {
 }
 ```
 
+Support PowerShell Streams 
+``` PowerShell  
+# Supported streams:  
+Write-Output  
+Write-Warning
+Write-Error
+Write-Verbose
+
+```
+
+Streams are captured and sent thru to send **supported** content back to the host. Unsupported content is dropped.
+
+
+
+
 The `Request` class represents the current request context and provides access to OneGet functionality.
 
 In PowerShell, the `Request` is exposed to the PowerShell session as `$request` and the Provider implementer does not need to specify a parameter for the value.  
@@ -41,6 +53,8 @@ In PowerShell, the `Request` is exposed to the PowerShell session as `$request` 
 |`PackageSources`| `IEnumerable<string>` | a collection of strings representing the specified sources -- may be names or locations. Empty or null collection indicates "all" |
 |`Credential`| `PSCredential` | any credential passed in from the user |
 |`Options`| `Hashtable` | a set of key-value pairs of the dynamic options specified by the user |
+|`PackageManagementService`| `PackageManagementService` | returns a reference to the [[PackageManagementService|PackageManagementService]] |
+
 
 | Method | Return Type | Description |
 | -------| ------- | ---------------------------|
@@ -58,5 +72,4 @@ In PowerShell, the `Request` is exposed to the PowerShell session as `$request` 
 |`ShouldContinueRunningInstallScript`| `bool` | xxx |
 |`ShouldContinueRunningUninstallScript`| `bool` | xxx |
 |`AskPermission`| `bool` | xxx |
-|`PackageManagementService`| `PackageManagementService` | returns a reference to the [[PackageManagementService|PackageManagementService]] |
-|`GetProtocols`| `IEnumerable<ProtocolProvider>` | xxx |
+

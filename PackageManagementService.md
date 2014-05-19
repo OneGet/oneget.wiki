@@ -4,9 +4,29 @@
 public class PackageManagementService {
 	public IEnumerable<string> PackageProviderNames {get;}
     public IEnumerable<PackageProvider> PackageProviders {get;}
-	public PackageProvider SelectProvider(string providerName);
-	public IEnumerable<PackageProvider> SelectProviders(string providerName, IEnumerable<string> sourceNames);  
+
+	public PackageProvider SelectProviderByName(string providerName);
+	public IEnumerable<PackageProvider> SelectProvidersBySource(string providerName, IEnumerable<string> sourceNames);  
+	public IEnumerable<PackageProvider> SelectProvidersByFeature(string featureString);  
 }
+```
+
+
+PowerShell Example
+``` powershell
+
+    # special case: make sure that nuget is bootstrapped automagically 
+	$request.PackageManagementService.SelectProviderByName("NuGet");
+
+	$providers = $request.PackageManagementService.SelectProvidersByFeature( "supports-powershellget-packages");
+
+	for-eachObject $providers  {
+		packages = $_.FindPackages( ... );
+		for-eachObject $providers  {
+			Write-Out $_
+		} 
+	}
+
 ```
 
 <!-- ------------------------------------------------------------------------ -->
@@ -35,7 +55,7 @@ Not expected to throw exceptions.
 
 
 <!-- ------------------------------------------------------------------------ -->
-### Method: `SelectProvider`
+### Method: `SelectProviderByName`
 #### Description
 Returns a single `PackageProvider` instance that matches the given providerName. 
 
@@ -43,7 +63,7 @@ see [[PackageProvider Instance|PackageProvider-Instance]]
 
 #### Example
 ``` c#
-PackageProvider SelectProvider(string providerName)
+PackageProvider SelectProviderByName(string providerName)
 ``` 
 
 #### Return Value
@@ -55,7 +75,7 @@ If the caller passes in `null`, an empty string, or a provider with no match, `n
 Not expected to throw an exception.
 
 <!-- ------------------------------------------------------------------------ -->
-### Method: `SelectProviders`
+### Method: `SelectProvidersBySource`
 #### Description
 Returns a collection of `PackageProvider` instances that matches the given providerName and sources. 
 
@@ -63,7 +83,27 @@ see [[PackageProvider Instance|PackageProvider-Instance]]
 
 #### Example
 ``` c#
-IEnumerable<PackageProvider> SelectProviders(string providerName, IEnumerable<string> sources)
+IEnumerable<PackageProvider> SelectProvidersBySource(string providerName, IEnumerable<string> sources)
+``` 
+
+#### Return Value
+Returns a collection of `PackageProvider` instances that matches the given providerName and sources.
+
+If there are no matches found given the critetria, an empty collection is returned.  
+
+#### Exceptions 
+Not expected to throw an exception.
+
+<!-- ------------------------------------------------------------------------ -->
+### Method: `SelectProvidersByFeature`
+#### Description
+Returns a collection of `PackageProvider` instances that all report implementing a given feature. 
+
+see [[PackageProvider Instance|PackageProvider-Instance]]
+
+#### Example
+``` c#
+IEnumerable<PackageProvider> SelectProvidersByFeature(string feature)
 ``` 
 
 #### Return Value
