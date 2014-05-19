@@ -6,11 +6,11 @@ public class PackageManagementService {
     public IEnumerable<PackageProvider> PackageProviders {get;}
 
 	public PackageProvider SelectProviderByName(string providerName);
-	public IEnumerable<PackageProvider> SelectProvidersBySource(string providerName, IEnumerable<string> sourceNames);  
 	public IEnumerable<PackageProvider> SelectProvidersByFeature(string featureString);  
 }
 ```
-
+<!-- 	public IEnumerable<PackageProvider> SelectProvidersBySource(string providerName, IEnumerable<string> sourceNames);  
+ -->
 
 PowerShell Example
 ``` powershell
