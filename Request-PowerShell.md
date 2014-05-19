@@ -58,9 +58,6 @@ In PowerShell, the `Request` is exposed to the PowerShell session as `$request` 
 
 | Method | Return Type | Description |
 | -------| ------- | ---------------------------|
-|`Warning`| `void` | xxx |
-|`Error`| `void` | xxx |
-|`Verbose`| `void` | xxx |
 |`StartProgress`| `int` | xxx |
 |`ReportProgress`| `void` | xxx |
 |`CompleteProgress`| `void` | xxx |
