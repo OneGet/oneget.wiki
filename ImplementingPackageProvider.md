@@ -12,5 +12,7 @@
   [[SoftwareIdentity class|SoftwareIdentity-PowerShell]]<br>
   [[PackageSource class|PackageSource-PowerShell]]<br> 
   [[DynamicOption class|DynamicOption-PowerShell]]<br>
+  Accessing the [[Package Management Service|PackageManagementService]]<br> 
+
 
 
