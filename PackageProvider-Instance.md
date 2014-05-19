@@ -1,28 +1,35 @@
 ### PackageProvider Instance class
 
-The PackageProvider Instance is returned from a call to the [PackageManagementInterface] .
+The PackageProvider Instance is returned from a call to the [PackageManagementService] .
 
 ``` c#
 public class PackageProvider {
+
+    public IEnumerable<PackageSource> GetPackageSources(Callback c);
 	public void AddPackageSource(string name, string location, bool trusted, Callback c);
 	public void RemovePackageSource(string name, Callback c);
 	public bool IsValidPackageSource(string packageSource, Callback c);
 	public bool IsTrustedPackageSource(string packageSource, Callback c);
 
+	public IEnumerable<SoftwareIdentity> FindPackage(string name, string requiredVersion, string minimumVersion, string maximumVersion, Callback c);
  	public IEnumerable<SoftwareIdentity> FindPackageByUri(Uri u, Callback c);
 	public IEnumerable<SoftwareIdentity> FindPackageByFile(string filename, Callback c);
-	public IEnumerable<SoftwareIdentity> FindPackage(string name, string requiredVersion, string minimumVersion, string maximumVersion, Callback c);
-
+	public IEnumerable<SoftwareIdentity> GetPackageDependencies(string fastPath, Callback c);
 	public IEnumerable<SoftwareIdentity> GetInstalledPackages(string name, Callback c);
+
 	public IEnumerable<SoftwareIdentity> InstallPackage(SoftwareIdentity softwareIdentity, Callback c);
 	public IEnumerable<SoftwareIdentity> UninstallPackage(SoftwareIdentity softwareIdentity, Callback c);
-	public IEnumerable<SoftwareIdentity> GetPackageDependencies(string fastPath, Callback c);
-
-	public IEnumerable<OptionDefinition> GetOptionDefinitons(OptionCategory operation, Callback c);
-
-	public IEnumerable<PackageSource> GetPackageSources(Callback c);
-	public bool DownloadPackage(string fastPath, string location, Callback c);
+	public bool DownloadPackage(SoftwareIdentity softwareIdentity, string location, Callback c);
 	
+
+	public IEnumerable<OptionDefinition> GetOptions(OptionCategory operation, Callback c);
+	public IEnumerable<string> Features {get;}
+	
+    public IEnumerable<string> SupportedUriSchemes { get; }
+    public IEnumerable<string> SupportedFileExtensions{ get; } 
+
+
+	public bool IsMethodSupported(PackageProviderApi api);
 }
 ```
 
