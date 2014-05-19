@@ -3,14 +3,15 @@
 ``` c#
 public class SoftwareIdentity {
   public string FastPackageReference { get; set; }
-  public string Source { get; internal set; }
+  public string Source { get; set; }
 
-  public string Name { get; internal set; }
-  public string Version { get; internal set; }
-  public string VersionScheme { get; internal set; }
-  public InstallationStatus Status { get; internal set; }
+  public string Name { get; set; }
+  public string Version { get; set; }
+  public string VersionScheme { get; set; }
+  public InstallationStatus Status { get; set; }
+  public string FoundFrom { get; set; }
 
-  public string Summary { get; internal set; }}
+  public string Summary { get;  set; }}
 ```
 
 A SoftwareIdentity object represents a package or piece of software. 
@@ -23,4 +24,6 @@ A SoftwareIdentity object represents a package or piece of software.
 |`Version`| the version of the package |
 |`VersionScheme`| the 'type' of version. Examples : semver, alphanumeric, multipartnumeric, etc. |
 |`InstallationStatus`| the status of the object (see [[InstallationStatus enum|InstallationStatus]])|
+|`FoundFrom`| the search parameter that this package correllates to|
 |`Summary`| a textual description of the package|
+
