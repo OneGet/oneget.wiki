@@ -7,6 +7,7 @@ public class DynamicOption {
     public string Name { get; set; }
     public bool IsRequired { get; set; }
     public IEnumerable<string> PossibleValues {get; set;}
+    public string HelpText { get; set; }
 }
 ```
 
@@ -19,6 +20,7 @@ Dynamic Options are specified for a given category:
 |`Name`| the option name. This is exposed to the end user. |
 |`IsRequired`| indicates that this option is required for this operation. If not present, the host should not proceed. |
 |`PossibleValues`| a collection of possible values the user is permitted to specify. |
+|`HelpText`| a string describing the 'help' for this dynamic option . |
 
 
 

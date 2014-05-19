@@ -31,7 +31,7 @@ public class PackageProvider {
 	public bool DownloadPackage(SoftwareIdentity softwareIdentity, string location, Callback c);
 	
 
-	public IEnumerable<OptionDefinition> GetOptions(OptionCategory operation, Callback c);
+	public IEnumerable<OptionDefinition> GetDynamicOptions(OptionCategory operation, Callback c);
 	public IEnumerable<string> Features {get;}
 	
     public IEnumerable<string> SupportedUriSchemes { get; }
