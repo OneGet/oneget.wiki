@@ -22,7 +22,6 @@ public class PackageProvider {
 	public int StartFind(Callback c);
 	public IEnumerable<SoftwareIdentity> EndFind(int id, Callback c);
 
-
 	public IEnumerable<SoftwareIdentity> GetPackageDependencies(string fastPath, Callback c);
 	public IEnumerable<SoftwareIdentity> GetInstalledPackages(string name, Callback c);
 
