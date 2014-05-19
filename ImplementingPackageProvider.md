@@ -1,4 +1,3 @@
-
 * Specifications for  
   [[PackageProvider Interface|PackageProvider-Interface]]<br> 
   [[OptionCategory enum|OptionCategory]]<br> 

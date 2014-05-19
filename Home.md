@@ -4,4 +4,6 @@
 
 * Information on [[A bit about Security|Security]]
 
+* The Host [[Package Management Service|PackageManagementService]] for OneGet 
+
 * [[Implementing a PackageProvider|ImplementingPackageProvider]] for OneGet 

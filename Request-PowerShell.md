@@ -24,8 +24,7 @@ public class Request {
     public bool ShouldContinueRunningUninstallScript(string packageName, string version, string source, string scriptLocation);
     public bool AskPermission(string permission);
 
-	public IEnumerable<string> ProtocolNames {get;}
-	public IEnumerable<ProtocolProvider> GetProtocols(IEnumerable<string> protocolNames);
+	public PackageManagementService PackageManagementService {get;}
 }
 ```
 
@@ -59,5 +58,5 @@ In PowerShell, the `Request` is exposed to the PowerShell session as `$request` 
 |`ShouldContinueRunningInstallScript`| `bool` | xxx |
 |`ShouldContinueRunningUninstallScript`| `bool` | xxx |
 |`AskPermission`| `bool` | xxx |
-|`ProtocolNames`| `IEnumerable<string>` | xxx |
+|`PackageManagementService`| `PackageManagementService` | returns a reference to the [[PackageManagementService|PackageManagementService]] |
 |`GetProtocols`| `IEnumerable<ProtocolProvider>` | xxx |
