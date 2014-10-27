@@ -1,7 +1,7 @@
 # Establishing an ecosystem that works together.
 I started thinking about how all of this fits together and how we (as an ecosystem) need to be able to work together--and more importantly--still allow different systems to work how they please.
 
-Many years ago, [url:Kim Cameron|http://www.identityblog.com/] came up with a list of [url:"7 Laws of Identity"|http://www.identityblog.com/?p=352/].  They outline some core fundamental principles that any Identity system should follow to ensure that everyone's (users, identity providers, and relying parties) security is maximized.
+Many years ago, [Kim Cameron](http://www.identityblog.com/) came up with a list of ["7 Laws of Identity"](http://www.identityblog.com/?p=352/).  They outline some core fundamental principles that any Identity system should follow to ensure that everyone's (users, identity providers, and relying parties) security is maximized.
 
 It occurred to me, that concepts from the Laws could be recycled in a way that reflects how we can define the general parameters for an installation ecosystem:
 
@@ -28,7 +28,7 @@ Installation technologies should never obfuscate *what* is being done, should ne
 ## 5. *FLEXIBILITY OF INSTALLATION SCOPE*
 *Ideally*, a given package should be able to install into different installation scopes (OS/Global scope, Restricted/User scope, and Local/Sandboxed scope) and support installation into online and offline (VM Images) systems. Packaging systems should consider how they can help products to be fully installed in these scopes.
     
-## 6. *INSTALLATION IS NOT CONFIGURATION*
+## 6. *CONFIGURATION IS NOT INSTALLATION*
 Software installation on Windows has since time began, been conflating configuration with installation. This approach introduces several painful problems into the software installation process:
     
 ** This increases the amount of UI during installation, which only leads to additional confusion for the end user.
