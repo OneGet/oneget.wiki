@@ -15,7 +15,7 @@ The original Chocolatey project was built as a set of PowerShell functions wrapp
 
 Our prototype implementation of Chocolatey is written from scratch in C#, and offers much tighter integration with OneGet, than would be possible if we just wrapped the existing Chocolatey. This greater degree of integration offers performance benefits, as well as the future ability to expose the functionality via managed and native APIs, along with manageability via WMI.  This also gives us the opportunity to deliver security and service improvements to Chocolatey as we proceed.
 
-We're going to work with the Chocolatey project to have one single chocolatey plugin that meets everyone's needs : [url:see Rob's post|https://groups.google.com/forum/#!topic/chocolatey/a8WdEoF-M58] 
+We're going to work with the Chocolatey project to have one single chocolatey plugin that meets everyone's needs : [see Rob's post](https://groups.google.com/forum/#!topic/chocolatey/a8WdEoF-M58)
 
 ## Aren't there security concerns around using Chocolatey scripts?
 The current implementations of Chocolatey has a tight, small-community built up around them, and packages are published by those involved in the community. Certainly it currently has a lot of implicit trust of the package publishers, and as such, could easily be subverted for nefarious purposes. Our goal is to work with the community to drive the design and implementation of Chocolatey and drastically improve the security and verifiability of Chocolatey packages so that consumers are protected from malware. 
