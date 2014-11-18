@@ -154,3 +154,7 @@ technologies are all headed in different directions, which makes automating the
 installation of some pieces of software a nightmare. We as a community need to
 have the ability to bring all of these pieces of software together without
 having to manually script each individual combination.
+
+---
+
+*Garrett Serack* ([@fearthecowboy](https://github.com/fearthecowboy))
