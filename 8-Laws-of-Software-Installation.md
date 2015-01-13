@@ -149,7 +149,7 @@ scenarios that can be disrespectful:
 
 Finally, regardless of underlying technology, there should be a common set of
 commands, tools, and processes that allow users to install any software in the
-way that they wouldd like. Currently, we see that individual installation
+way that they would like. Currently, we see that individual installation
 technologies are all headed in different directions, which makes automating the
 installation of some pieces of software a nightmare. We as a community need to
 have the ability to bring all of these pieces of software together without
