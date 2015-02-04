@@ -18,7 +18,7 @@ Cmdlet          Uninstall-Package                                  OneGet
 Cmdlet          Unregister-PackageSource                           OneGet
 ```
 
-### get a list of package providers
+### Get a list of package providers
 
 ``` powershell
 PS C:\> Get-PackageProvider
@@ -32,7 +32,7 @@ NuGet                    2.8.3.6    {[supports-powershell-modules, System.... {D
 PSModule                 1.0.0.0    {[supports-powershell-modules, System.... {OneGetProvider, Location, InstallUpda... 
 ```
 
-### get a list of registered package sources
+### Get a list of registered package sources
 
 ``` powershell
 PS C:\> Get-PackageSource -provider chocolatey
