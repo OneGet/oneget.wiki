@@ -4,28 +4,45 @@
 PS C:\> import-module .\OneGet.psd1
 PS C:\> get-command -Module OneGet
  
-CommandType     Name                                 ModuleName
------------     ----                                 ----------
-Cmdlet          Add-PackageSource                    OneGet
-Cmdlet          Find-Package                         OneGet
-Cmdlet          Get-Package                          OneGet
-Cmdlet          Get-PackageSource                    OneGet
-Cmdlet          Install-Package                      OneGet
-Cmdlet          Remove-PackageSource                 OneGet
-Cmdlet          Uninstall-Package                    OneGet
+CommandType     Name                                               ModuleName
+-----------     ----                                               ----------
+Cmdlet          Find-Package                                       OneGet
+Cmdlet          Get-Package                                        OneGet
+Cmdlet          Get-PackageProvider                                OneGet
+Cmdlet          Get-PackageSource                                  OneGet
+Cmdlet          Install-Package                                    OneGet
+Cmdlet          Register-PackageSource                             OneGet
+Cmdlet          Save-Package                                       OneGet
+Cmdlet          Set-PackageSource                                  OneGet
+Cmdlet          Uninstall-Package                                  OneGet
+Cmdlet          Unregister-PackageSource                           OneGet
+```
+
+### get a list of package providers
+
+``` powershell
+PS C:\> Get-PackageProvider
+
+Name                     Version    Features                                  DynamicOptions
+----                     -------    --------                                  --------------
+ARP                      1.0.0.0    {}                                        {IncludeWindowsInstaller}
+msi                      1.0.0.0    {[file-extensions, System.Collections.... {AdditionalArguments}
+Chocolatey               2.8.3.6    {[uri-schemes, System.Collections.Gene... {SkipDependencies, ContinueOnFailure, ...
+NuGet                    2.8.3.6    {[supports-powershell-modules, System.... {Destination, SkipDependencies, Contin...
+PSModule                 1.0.0.0    {[supports-powershell-modules, System.... {OneGetProvider, Location, InstallUpda... 
 ```
 
 ### get a list of registered package sources
 
 ``` powershell
-PS C:\> Get-PackageSource
- 
-Name         Location                      Provider     IsTrusted
-----         --------                      --------     ---------
-chocolatey   http://chocolatey.org/api/v2  Chocolatey   False
+PS C:\> Get-PackageSource -provider chocolatey
+
+Name                             ProviderName     IsTrusted  IsRegistered IsValidated  Location
+----                             ------------     ---------  ------------ -----------  --------
+chocolatey                       Chocolatey       False      True         False        http://chocolatey.org/api/v2/ 
 ```
 
-### Let's go look for some packages.
+### Discover some packages
 ``` powershell
 PS C:\> find-package -Name zoomit -AllVersions
  
