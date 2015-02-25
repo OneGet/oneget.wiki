@@ -71,13 +71,3 @@ Name           Version     Status       Source        Summary
 cyg-get        1.1.1       Installed    Local File     A utility to install Cygwin...
 zoomit         4.50        Installed    Local File     ZoomIt is ascreen zoom and...
 ```
-
-(another way to show it:)
-``` powershell
-PS C:\> Get-Package | Format-Table Status,Name,Version -AutoSize
- 
-Status    Name    Version
-------    ----    -------
-Installed cyg-get 1.1.1
-Installed zoomit  4.50 
-```
