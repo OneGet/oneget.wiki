@@ -1,8 +1,8 @@
 ## OneGet in action
 
 ``` powershell
-PS C:\> import-module .\OneGet.psd1
-PS C:\> get-command -Module OneGet
+PS C:\> Import-Module .\OneGet.psd1
+PS C:\> Get-Command -Module OneGet
  
 CommandType     Name                                               ModuleName
 -----------     ----                                               ----------
@@ -35,7 +35,7 @@ PSModule                 1.0.0.0    {[supports-powershell-modules, System.... {O
 ### Get a list of registered package sources
 
 ``` powershell
-PS C:\> Get-PackageSource -provider chocolatey
+PS C:\> Get-PackageSource -Provider chocolatey
 
 Name                             ProviderName     IsTrusted  IsRegistered IsValidated  Location
 ----                             ------------     ---------  ------------ -----------  --------
@@ -44,7 +44,7 @@ chocolatey                       Chocolatey       False      True         False 
 
 ### Discover some packages
 ``` powershell
-PS C:\> find-package -Name zoomit -AllVersions
+PS C:\> Find-Package -Name zoomit -AllVersions
  
 Name         Version     Status      Source         Summary                                                    
 ----         -------     ------      ------         -------                                                     
@@ -55,7 +55,7 @@ zoomit       4.50        Available   chocolatey     ZoomIt is a screen zoom and.
 
 ### Install a package
 ``` powershell
-PS C:\> Install-Package -name zoomit
+PS C:\> Install-Package -Name zoomit
  
 Name           Version     Status      Source        Summary                       
 ----           -------     ------      ------         -------                      
@@ -74,7 +74,7 @@ zoomit         4.50        Installed    Local File     ZoomIt is ascreen zoom an
 
 (another way to show it:)
 ``` powershell
-PS C:\> get-package | format-table status,name,Version -AutoSize
+PS C:\> Get-Package | Format-Table Status,Name,Version -AutoSize
  
 Status    Name    Version
 ------    ----    -------
