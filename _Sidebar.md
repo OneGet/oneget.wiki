@@ -1,4 +1,4 @@
-What's New
+Concepts
 ----------
 * [[News Panel]]
 * [[8 Laws of Software Installation]]
