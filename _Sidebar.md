@@ -12,7 +12,6 @@ Concepts
 Archive
 -------
 * [[DynamicOption PowerShell]]
-* [[In Russian [русская поддержка]]]
 * [[InstallationStatus]]
 * [[Notes from the Weekly Meeting (Apr 11,2014)]]
 * [[OptionCategory]]
