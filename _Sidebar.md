@@ -3,7 +3,6 @@ Concepts
 * [[News Panel]]
 * [[Q and A]]
 * [[Provider Requests]]
-* [[8 Laws of Software Installation]]
 * [[cmdlets]]
 * [[ImplementingPackageProvider]]
 * [[Provider assembly search locations]]
@@ -11,6 +10,7 @@ Concepts
 
 Archive
 -------
+* [[8 Laws of Software Installation]]
 * [[DynamicOption PowerShell]]
 * [[InstallationStatus]]
 * [[Notes from the Weekly Meeting (Apr 11,2014)]]
