@@ -5,6 +5,7 @@ Concepts
 * [[Provider Requests]]
 * [[cmdlets]]
 * [[ImplementingPackageProvider]]
+* [[How to submit your provider]]
 * [[Provider assembly search locations]]
 
 
