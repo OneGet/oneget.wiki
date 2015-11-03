@@ -13,6 +13,9 @@ See the provider list  [here](https://github.com/OneGet/oneget/wiki/Provider-Req
 ## Are there provider guidelines I can use?
 See the [provider submission guidelines here](https://github.com/OneGet/oneget/wiki/How-to-submit-your-provider)
 
+## How to debug my PowerShell provider?
+See the [debugging tips here](https://onedrive.live.com/?cid=ef4b329a5eb9ea4d&id=EF4B329A5EB9EA4D%21130&authkey=%21ABDm4cpGA4aEQ0U)
+
 ## What is in the CTP Release of OneGet?
 
 The current prototype consists of:
