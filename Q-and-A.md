@@ -5,7 +5,7 @@ OneGet a unified package management interface component with a set of managed an
 You can down the sample PowerShell PackageManagement provider, [MyAlbum](https://www.powershellgallery.com/packages/MyAlbum/), as a baseline and add your basic logic there.
 
 ## Getting started with writing a OneGet provider in C#.
-Use the template of the [provider]https://github.com/OneGet/ProviderSdk as the baseline and add your basic logic there.
+Use the template of the [provider](https://github.com/OneGet/ProviderSdk) as the baseline and add your basic logic there.
 
 ## What PackageManagement providers are supported?
 See the provider list  [here](https://github.com/OneGet/oneget/wiki/Provider-Requests)
