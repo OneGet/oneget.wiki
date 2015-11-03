@@ -1,6 +1,14 @@
 ## What is PackageManagement(aka OneGet)?
 OneGet a unified package management interface component with a set of managed and native APIs, a set of PowerShell cmdlets, and a WMI provider. The component accepts both Microsoft-provided and 3rd party-provided plugins which extend the functionality for a given package type.
 
+## What are major components in OneGet?
+
+* *OneGet Core* – Provides the unified interface for software discovery, installation and inventory (SDII). Handles the loading and multiplexing of plugin providers and provides isolation for them.  Exposes APIs for package management providers to access common features. Defines a set of APIs that host applications should implement when consuming the library.
+
+* *OneGet PowerShell Module*– implements a set of PowerShell cmdlets that give users access to the functionality of the OneGet Core.
+
+* *Multiple providers*– PowerShellGet, Programs, MSI, and MSU are in the inbox providers in Win10 and WMF5.0 RTM. And there number of providers contributed by the Community in the http://www.PowerShellGallery.com. Plus several c# based providers in OneGet blob such as nugetprovider.  You can use find-packageprovider to find what providers out there.
+
 ## Getting started with writing a OneGet provider in PowerShell
 You can down the sample PowerShell PackageManagement provider, [MyAlbum](https://www.powershellgallery.com/packages/MyAlbum/), as a baseline and add your basic logic there.
 
@@ -15,14 +23,6 @@ See the [provider submission guidelines here](https://github.com/OneGet/oneget/w
 
 ## How to debug my PowerShell provider?
 See the [debugging tips here](https://onedrive.live.com/?cid=ef4b329a5eb9ea4d&id=EF4B329A5EB9EA4D%21130&authkey=%21ABDm4cpGA4aEQ0U)
-
-## What are major components in OneGet?
-
-* *OneGet Core* – Provides the unified interface for software discovery, installation and inventory (SDII). Handles the loading and multiplexing of plugins and provides isolation for them.  Exposes APIs for package management plugins to access common features. Defines a set of APIs that host applications should implement when consuming the library.
-
-* *OneGet PowerShell Module*– implements a set of PowerShell cmdlets that give users access to the functionality of the OneGet Core.
-
-* *Multiple providers*– In Win10 and WMF5.0 RTM, PowerShellGet, Programs, MSI, and MSU are in the inbox. 
 
 ## Why didn’t you just use the current version of Chocolatey?
 The original Chocolatey project was built as a set of PowerShell functions wrapped up with batch files, and wasn’t built in such a way that could be easily or efficiently adapted to working in the OneGet plugin architecture.
