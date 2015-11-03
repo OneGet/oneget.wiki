@@ -16,14 +16,13 @@ See the [provider submission guidelines here](https://github.com/OneGet/oneget/w
 ## How to debug my PowerShell provider?
 See the [debugging tips here](https://onedrive.live.com/?cid=ef4b329a5eb9ea4d&id=EF4B329A5EB9EA4D%21130&authkey=%21ABDm4cpGA4aEQ0U)
 
-## What is in the CTP Release of OneGet?
+## What are major components in OneGet?
 
-The current prototype consists of:
 * *OneGet Core* – Provides the unified interface for software discovery, installation and inventory (SDII). Handles the loading and multiplexing of plugins and provides isolation for them.  Exposes APIs for package management plugins to access common features. Defines a set of APIs that host applications should implement when consuming the library.
 
 * *OneGet PowerShell Module*– implements a set of PowerShell cmdlets that give users access to the functionality of the OneGet Core.
 
-* *Prototype Chocolatey Plugin*– a prototype plugin for the OneGet Core module that implements a Chocolatey-compatible package manager. This is a from-scratch implementation of the Chocolatey client, and doesn’t share code with the original.
+* *Multiple providers*– In Win10 and WMF5.0 RTM, PowerShellGet, Programs, MSI, and MSU are in the inbox. 
 
 ## Why didn’t you just use the current version of Chocolatey?
 The original Chocolatey project was built as a set of PowerShell functions wrapped up with batch files, and wasn’t built in such a way that could be easily or efficiently adapted to working in the OneGet plugin architecture.
@@ -44,4 +43,4 @@ OneGet is designed to be a package-management-manager. It will expose a plugin A
 
 OneGet _includes_  a (new) prototype implementation of the Chocolatey package manager.
 
-OneGet should also be shipping with PowerShell, which means that eventually, it should be in-box in future versions of Windows. 
+OneGet is also shipping with PowerShell, which means that eventually, it's a in-box component since Windows 10. 
