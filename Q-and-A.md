@@ -10,7 +10,7 @@ OneGet a unified package management interface component with a set of managed an
 * *Multiple providers*– PowerShellGet, Programs, MSI, and MSU are in the inbox providers in Win10 and WMF5.0 RTM. And there number of providers contributed by the Community in the http://www.PowerShellGallery.com. Plus several c# based providers in OneGet blob such as nugetprovider.  You can use find-packageprovider to find what providers out there.
 
 ## Getting started with writing a OneGet provider in PowerShell
-You can down the sample PowerShell PackageManagement provider, [MyAlbum](https://www.powershellgallery.com/packages/MyAlbum/), as a baseline and add your basic logic there.
+You can download the sample PowerShell PackageManagement provider, [MyAlbum](https://www.powershellgallery.com/packages/MyAlbum/), as a baseline and add your basic logic there.
 
 ## Getting started with writing a OneGet provider in C#.
 Use the template of the [provider](https://github.com/OneGet/ProviderSdk) as the baseline and add your basic logic there.
