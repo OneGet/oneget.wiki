@@ -10,6 +10,9 @@ Use the template of the [provider](https://github.com/OneGet/ProviderSdk) as the
 ## What PackageManagement providers are supported?
 See the provider list  [here](https://github.com/OneGet/oneget/wiki/Provider-Requests)
 
+## Are there provider guidelines I can use?
+See the [provider submission guidelines here](https://github.com/OneGet/oneget/wiki/How-to-submit-your-provider)
+
 ## What is in the CTP Release of OneGet?
 
 The current prototype consists of:
@@ -30,11 +33,8 @@ We're going to work with the Chocolatey project to have one single chocolatey pl
 The current implementations of Chocolatey has a tight, small-community built up around them, and packages are published by those involved in the community. Certainly it currently has a lot of implicit trust of the package publishers, and as such, could easily be subverted for nefarious purposes. Our goal is to work with the community to drive the design and implementation of Chocolatey and drastically improve the security and verifiability of Chocolatey packages so that consumers are protected from malware. 
 
 
-## Can I build my own package manager plugin?
-Very Soon! Plugins can be written in .NET or PowerShell modules, and shortly after the CTP, we should be prototyping the native bindings which would permit plugins written in any language that can build a .DLL.  Wrapping of existing package managers can easily be done by writing a script in PowerShell, and is probably the simplest short-term solution for existing systems.
 
-## How will users get my package manager plugin?
-Part of our work with the community is to develop a central hub for plugins that can be dynamically discovered and installed so that they don't have to ship them in-box. Policies will permit consumers to decide which plugins they allow and for what purposes.  
+ 
 
 ## What's the difference between Chocolatey and OneGet?
 OneGet is designed to be a package-management-manager. It will expose a plugin APIs for third-party  package management systems to plug into it, as well as APIs for applications to access diverse package-management systems without having to code for each one. Chocolatey (the original) does support multiple package types (cygwin, ruby, etc), but isn't designed to support WMI, PowerShell, Native and Managed APIs.
