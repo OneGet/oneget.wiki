@@ -43,4 +43,4 @@ OneGet is designed to be a package-management-manager. It will expose a plugin A
 
 OneGet _includes_  a (new) prototype implementation of the Chocolatey package manager.
 
-OneGet is also shipping with PowerShell, which means that eventually, it's a in-box component since Windows 10. 
+OneGet is also shipping with PowerShell, which means that, it's a in-box component since Windows 10. 
