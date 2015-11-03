@@ -4,6 +4,12 @@ OneGet a unified package management interface component with a set of managed an
 ## Getting started with writing a OneGet provider in PowerShell
 You can down the sample PowerShell PackageManagement provider, [MyAlbum](https://www.powershellgallery.com/packages/MyAlbum/), as a baseline and add your basic logic there.
 
+## Getting started with writing a OneGet provider in C#.
+Use the template of the [provider]https://github.com/OneGet/ProviderSdk as the baseline and add your basic logic there.
+
+## What PackageManagement providers are supported?
+See the provider list  [here](https://github.com/OneGet/oneget/wiki/Provider-Requests)
+
 ## What is in the CTP Release of OneGet?
 
 The current prototype consists of:
@@ -23,8 +29,6 @@ We're going to work with the Chocolatey project to have one single chocolatey pl
 ## Aren't there security concerns around using Chocolatey scripts?
 The current implementations of Chocolatey has a tight, small-community built up around them, and packages are published by those involved in the community. Certainly it currently has a lot of implicit trust of the package publishers, and as such, could easily be subverted for nefarious purposes. Our goal is to work with the community to drive the design and implementation of Chocolatey and drastically improve the security and verifiability of Chocolatey packages so that consumers are protected from malware. 
 
-## What package managers are supported?
-Today, just Chocolatey. We will certainly be working on more in the future.
 
 ## Can I build my own package manager plugin?
 Very Soon! Plugins can be written in .NET or PowerShell modules, and shortly after the CTP, we should be prototyping the native bindings which would permit plugins written in any language that can build a .DLL.  Wrapping of existing package managers can easily be done by writing a script in PowerShell, and is probably the simplest short-term solution for existing systems.
