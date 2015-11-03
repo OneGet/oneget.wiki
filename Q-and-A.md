@@ -1,4 +1,4 @@
-## What is OneGet?
+## What is PackageManagement(aka OneGet)?
 OneGet a unified package management interface component with a set of managed and native APIs, a set of PowerShell cmdlets, and a WMI provider. The component accepts both Microsoft-provided and 3rd party-provided plugins which extend the functionality for a given package type.
 
 ## Getting started with writing a OneGet provider in PowerShell
