@@ -9,3 +9,8 @@ Import-PackageProvider -Name <MyProviderName> -Verbose
 
 2) If your provider does not show up in Get-PackageProvider -ListAvailable, it may be because the provider is not signed. In that case, try relaxing your execution policy with Set-ExecutionPolicy. After that, repeat step 1.
 
+#### Why do my PowerShell functions return incorrect values sometimes?
+
+If you are using a version of PackageManagement that is released before WMF5.0 RTM, then this may be caused by the use of Write-Verbose, Write-Debug, Write-Warning and Write-Error cmdlets in your functions. To fix this issue, please use `$null = Write-Verbose <your string>`.
+
+
