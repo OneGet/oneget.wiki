@@ -21,7 +21,7 @@ Find-Module -Name xjea | Install-Module -Verbose
 Find-Package -Name jquery -ProviderName NuGet -Source http://www.nuget.org/api/v2/ | Install-Package -Destination C:\test -Verbose
 ```
 
-#### Why am I getting this warning WARNING: The module 'sysinternals' cannot be installed or updated because it is not a properly-formed module?
+#### Why am I getting a warning saying the module 'sysinternals' cannot be installed or updated because it is not a properly-formed module?
 
 This is likely because you have registered https://chocolatey.org/api/v2/ source with the PowerShellGet provider.
 PowerShellGet provider only works with http://www.powershellgallery.com/api/v2/ so you will need to register https://chocolatey.org/api/v2/ source with Chocolatey provider via the command:
