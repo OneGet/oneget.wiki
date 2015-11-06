@@ -17,4 +17,5 @@ If you are using a version of PackageManagement that is released before WMF5.0 R
 No, this will not work. Install-Module is a cmdlet specific to PowerShellGet provider whereas Find-Package is a general PackageManagement cmdlet (which means it may use a provider that is not PowerShellGet). You can pipe the result of Find-Package to Install-Package or pipe the result of Find-Module to Install-Module. Some examples of valid usage:
 
 `Find-Module -Name xjea | Install-Module -Verbose`
+
 `Find-Package -Name jquery -ProviderName NuGet -Source http://www.nuget.org/api/v2/ | Install-Package -Destination C:\test -Verbose`
