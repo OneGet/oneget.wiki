@@ -18,6 +18,5 @@ No, this will not work. Install-Module is a cmdlet specific to PowerShellGet pro
 
 ```
 Find-Module -Name xjea | Install-Module -Verbose
-
 Find-Package -Name jquery -ProviderName NuGet -Source http://www.nuget.org/api/v2/ | Install-Package -Destination C:\test -Verbose
 ```
