@@ -10,5 +10,7 @@
 
 * [[How to debug your provider | https://onedrive.live.com/redir?resid=EF4B329A5EB9EA4D!130&authkey=!ABDm4cpGA4aEQ0U&ithint=video%2cmp4]]
 
+* [[General Trouble Shooting]]
+
 ### [[News Panel]]
 All meeting notes are recorded under [[OneDrive PackageManagement|https://onedrive.live.com/redir?resid=EF4B329A5EB9EA4D!127&authkey=!ABehsy6i3rzQdxE&ithint=folder%2c]]
