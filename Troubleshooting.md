@@ -10,6 +10,7 @@ This will show you the list of available providers on your machine. If your prov
 
 #### Why do my PowerShell functions return incorrect values sometimes?
 
-If you are using a version of PackageManagement that is released before WMF5.0 RTM, then this may be caused by the use of Write-Verbose, Write-Debug, Write-Warning and Write-Error cmdlets in your functions. To fix this issue, please use `$null = Write-Verbose <your string>`.
+If you are using a version of PackageManagement that is released before WMF5.0 RTM, then this may be caused by the use of Write-Verbose, Write-Debug, Write-Warning and Write-Error cmdlets in your functions. To fix this issue, please use
+`$null = Write-Verbose <your string>`.
 
 
