@@ -4,6 +4,7 @@ Try the following:
 1) Get-PackageProvider -ListAvailable
 
 This will show you the list of available providers on your machine. If your provider is in this list, run:
+
 Import-PackageProvider -Name <MyProviderName> -Verbose
 
 2) If your provider does not show up in Get-PackageProvider -ListAvailable, it may be because the provider is not signed. In that case, try relaxing your execution policy with Set-ExecutionPolicy. After that, repeat step 1.
