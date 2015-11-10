@@ -18,7 +18,7 @@ EXE | unassigned | (none) | Should detect known EXE installers to provide consis
 [Chocolatey](http://chocolatey.org/) | @FearTheCowboy | [OneGet/NuGet](https://github.com/oneget/nuget) | Current implementation is included with the NuGet provider -- this can be changed to support the Official Chocolatey version when it is ready to replace the current one.
 WindowsUpdate | unassigned| (none) | `Idea` A package manager for Windows Update (and supports WSUS) to find and install updates for Windows. from @p0w3rsh3ll:  I'd split WindowsUpdate into: WSUS catalog (on-premise), Windows Update and Microsoft Update. http://t.co/fcMBVWwc71
 WindowsStore | unassigned | (none) | `Idea` A package manager for Windows Store Applications (.appx)
-[Cygwin](https://www.cygwin.com/) | unassigned | (none) | support for installing packages into a cygwin installation.
+[Cygwin](https://www.cygwin.com/) | @KirkMunro | (none) | support for installing packages into a cygwin installation.
 [Ruby Gems](https://rubygems.org) | unassigned | (none) | support for installing Ruby Gems. 
 [Node's NPM](https://npmjs.org) | unassigned | (none) | support for installing Node JS packages.
 [Perl's CPAN](http://www.cpan.org) | unassigned | (none) | support for installing PERL packages from CPAN.
