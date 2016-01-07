@@ -45,7 +45,7 @@ OneGet _includes_  a (new) prototype implementation of the Chocolatey package ma
 
 OneGet is also shipping with PowerShell, which means that, it's a in-box component since Windows 10. 
 
-## What's the difference between nuget-anycpu.exe, nuget.exe and Microsoft.PackageManagement.NuGetProvider.dll?
+## What's the difference between nuget-anycpu.exe, Microsoft.PackageManagement.NuGetProvider.dll and nuget.exe?
 
 A lot of times (hopefully not too many), you will see OneGet and/or PowerShellGet asking the user for permission to download one of these files.
 
