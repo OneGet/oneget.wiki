@@ -44,3 +44,19 @@ OneGet is designed to be a package-management-manager. It will expose a plugin A
 OneGet _includes_  a (new) prototype implementation of the Chocolatey package manager.
 
 OneGet is also shipping with PowerShell, which means that, it's a in-box component since Windows 10. 
+
+## What's the difference between nuget-anycpu.exe, nuget.exe and Microsoft.PackageManagement.NuGetProvider.dll?
+
+A lot of times (hopefully not too many), you will see OneGet and/or PowerShellGet asking the user for permission to download one of these files.
+
+nuget.exe is used by PowerShellGet to publish packages.
+
+Microsoft.PackageManagement.NuGetProvider.dll is used by OneGet and PowerShellGet to discover and install packages.
+
+nuget-anycpu.exe is a wrapper of nuget.exe and the old NuGetProvider.
+
+Earlier version of OneGet and PowerShellGet only requires nuget-anycpu.exe since it can discover, install and publish packages.
+
+Newer version of OneGet and PowerShellGet (released for Windows Server 2016 preview and after) will require Microsoft.PackageManagement.NuGetProvider.dll for discovery and installation of packages. Only the Publish-Module cmdlet of PowerShellGet will require nuget.exe.
+
+We do not want to wrap Microsoft.PackageManagement.NuGetProvider.dll and nuget.exe together because Microsoft.PackageManagement.NuGetProvider.dll source code can also be compiled to work on Nano Server whereas nuget.exe does not work on NanoServer. In addition, we have more control over the source code of Microsoft.PackageManagement.NuGetProvider.dll and not nuget.exe
