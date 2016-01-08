@@ -8,14 +8,17 @@ The list starts off fairly easy, but we need to get as much of these captured as
 
 Package Manager | Assigned To | Project Page | Notes
 ------------ | ------------- | ------------- | ------------- 
-PSModule | manikb | (none) | PowerShell Get package manager for powershell modules.
+BootStrap | @FearTheCowboy | [OneGet](https://github.com/oneget/oneget)| Included in OneGet core. Set to `automation-only`
+Container | OneGet team | [PowerShell Gallery](http://www.powershellgallery.com/packages/ContainerProvider/) | Container provider to discover/download/install Windows container OS WIM images.
+PSModule | manikb | inbox since Win10 | PowerShell Get package manager for powershell modules.
 MSI | @FearTheCowboy | [OneGet](https://github.com/oneget/oneget) | Included in OneGet core 
 MSU | @FearTheCowboy | [OneGet](https://github.com/oneget/oneget)| Included in OneGet core 
-BootStrap | @FearTheCowboy | [OneGet](https://github.com/oneget/oneget)| Included in OneGet core. Set to `automation-only`
 ARP (Add/remove programs) | @FearTheCowboy | [OneGet](https://github.com/oneget/oneget)| Included in OneGet core -- Does not currently support installation, just removal. 
 EXE | unassigned | (none) | Should detect known EXE installers to provide consistent usage.( ie, detecting NSIS packages, InstallShield packages, etc...)
-[NuGet](http://nuget.org/) | @FearTheCowboy | [OneGet/NuGet](https://github.com/oneget/nuget) | Bootstraps off the web. Will get set to `automation-only` by default.
-[Chocolatey](http://chocolatey.org/) | @FearTheCowboy | [OneGet/NuGet](https://github.com/oneget/nuget) | Current implementation is included with the NuGet provider -- this can be changed to support the Official Chocolatey version when it is ready to replace the current one.
+[NuGet](http://nuget.org/) | @quoctruong | [OneGet/NuGet](https://github.com/OneGet/NuGetProvider) | Bootstraps off the web. 
+Chocolatey Prototype| @FearTheCowboy | [OneGet/chocolateyprototype](https://github.com/OneGet/chocolateyprototype) | Current implementation is a prototype.
+[Chocolatey](http://chocolatey.org/) | @ferventcoder| [chocolatey/chocolatey-oneget](https://github.com/chocolatey/chocolatey-oneget) | Chocolatey provider in-progress.
+Github Gist | @dfinke | [PowerShell Gallery](http://www.powershellgallery.com/packages/GistProvider/) | A package provider that pulls packages from github gists! 
 WindowsUpdate | unassigned| (none) | `Idea` A package manager for Windows Update (and supports WSUS) to find and install updates for Windows. from @p0w3rsh3ll:  I'd split WindowsUpdate into: WSUS catalog (on-premise), Windows Update and Microsoft Update. http://t.co/fcMBVWwc71
 WindowsStore | unassigned | (none) | `Idea` A package manager for Windows Store Applications (.appx)
 [Cygwin](https://www.cygwin.com/) | @KirkMunro | (none) | support for installing packages into a cygwin installation.
@@ -35,7 +38,6 @@ WindowsStore | unassigned | (none) | `Idea` A package manager for Windows Store 
 [Pathogen/Vim](http://www.vim.org/scripts/script.php?script_id=2332) | unassigned | (none) |Manage your 'runtimepath' with ease.  In practical terms, pathogen.vim makes it super easy to install plugins and runtime files in their own private directories
 ClickOnce | unassigned | (none) | Applications installed via ClickOnce 
 VSIX | unassigned | (none) | Visual Studio Extensions. Would be awesome if it could scrape the gallery as a `package source`
-Github Gist | @dfinke | (none) | A package provider that pulls packages from github gists! 
 AppV | unassigned | (none) | Install AppV packages (yes, very cool).
 WebPI | unassigned | (none) | Microsoft's Web Platform Installer.
 Azure Gallery | unassigned | (none) | Azure Gallery (?).
