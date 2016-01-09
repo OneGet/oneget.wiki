@@ -25,7 +25,7 @@ WindowsStore | unassigned | (none) | `Idea` A package manager for Windows Store 
 [Ruby Gems](https://rubygems.org) | unassigned | (none) | support for installing Ruby Gems. 
 [Node's NPM](https://npmjs.org) | unassigned | (none) | support for installing Node JS packages.
 [Perl's CPAN](http://www.cpan.org) | unassigned | (none) | support for installing PERL packages from CPAN.
-[Python](https://pypi.python.org/pypi) | @madewokherd | https://github.com/madewokherd/oneget-python | support for installing Python packages from Pypi (and package files like .whl)
+[Python](https://pypi.python.org/pypi) | @madewokherd | [madewokherd/oneget-python](https://github.com/madewokherd/oneget-python) | support for installing Python packages from Pypi (and package files like .whl)
 [PEAR](http://pear.php.neti) | unassigned | (none) | PEAR is a framework and distribution system for reusable PHP components..
 [PECL](http://pecl.php.net) | unassigned | (none) | PECL is a repository for PHP Extensions, providing a directory of all known extensions and hosting facilities for downloading and development of PHP extensions.
 [Composer](https://getcomposer.org) | unassigned | (none) | Composer is a tool for dependency management in PHP. It allows you to declare the dependent libraries your project needs and it will install them in your project for you.
