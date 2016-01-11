@@ -59,3 +59,6 @@ Earlier versions of OneGet and PowerShellGet only require nuget-anycpu.exe since
 Newer versions of OneGet and PowerShellGet (released for Windows Server 2016 preview and after) will require Microsoft.PackageManagement.NuGetProvider.dll for discovery and installation of packages. Only the Publish-Module cmdlet of PowerShellGet will require nuget.exe.
 
 We do not want to wrap Microsoft.PackageManagement.NuGetProvider.dll and nuget.exe together because Microsoft.PackageManagement.NuGetProvider.dll source code can also be compiled to work on Nano Server whereas nuget.exe does not work on NanoServer. In addition, we have more control over the source code of Microsoft.PackageManagement.NuGetProvider.dll and not nuget.exe
+
+## Why I do not see nuget.org listed as the default package source for NuGet provider?
+When you first bootstrap and install NuGet provider, we do not assign any default NuGet repositories, including nuget.org.  This is because for some enterprise cases, they may set their own NuGet web server as the default, instead of nuget.org.  This is to reinforce users to explicitly choose which NuGet sites they intend to use.
