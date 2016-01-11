@@ -43,6 +43,6 @@ WebPI | unassigned | (none) | Microsoft's Web Platform Installer.
 Azure Gallery | unassigned | (none) | Azure Gallery (?).
 Windows Features| unassigned | (none) | Windows Features (ie, CBS or DISM).?
 SCCM | unassigned | (none) | System Center Config Manager packages 
-
+Firefox addons | unassigned | (none) | Install addons for browser and/or default/selected profile 
 
 ``` markdown
