@@ -8,7 +8,10 @@ Yes known issue. Will be fixed in TP5.
 **Cause**: the old version of the nuget exists under the providerassemblies root folder. It gets imported to your current PowerShell session
 
 **Current workaround**:
-Delete the old version from C:\Program Files\PackageManagement\ProviderAssemblies and $env:localappdata\PackageManagement\ProviderAssemblies
+Delete the old version from 
+$env:ProgramFiles\PackageManagement\ProviderAssemblies
+$env:LOCALAPPDATA\PackageManagement\ProviderAssemblies
+
                Or
 Import-packageprovider –name nuget –requiredVersion 2.8.5.201 –force to your current session 
 
