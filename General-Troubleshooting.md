@@ -1,3 +1,22 @@
+### Why continuous prompts for installing NuGet provider?
+
+####Problem:
+I am running Win10 client, November update. Every time I run any of the PSGet cmdlets, I get prompted to install the latest Nuget provider. Why?
+
+Yes known issue. Will be fixed in TP5.
+
+####Cause: the old version of the nuget exists under the providerassemblies root folder. It gets imported to your current PowerShell session
+
+There are a couple of bugs around this:
+1)	PSGet Bug: 5337054  - if nugetprovider 2.8.5.201 is not imported, psget prompt a user for the install. Instead psget should install and import to avoid the second prompt.
+2)	OneGet Bug: 6098058 Potential race condition when the old and new version of nuget provider co-exists   --- Fixed
+
+####Current workaround:
+Delete the old version from C:\Program Files\PackageManagement\ProviderAssemblies and $env:localappdata\PackageManagement\ProviderAssemblies
+               Or
+               Import-packageprovider –name nuget –requiredVersion 2.8.5.201 –force to your current session 
+
+
 #### Why is my PowerShell provider not listed from Get-PackageProvider?
 Try the following:
 
