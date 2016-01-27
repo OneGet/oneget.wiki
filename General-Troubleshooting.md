@@ -12,7 +12,7 @@ Delete the old version from
 $env:ProgramFiles\PackageManagement\ProviderAssemblies
 $env:LOCALAPPDATA\PackageManagement\ProviderAssemblies
 
-               Or
+Or
 Import-packageprovider –name nuget –requiredVersion 2.8.5.201 –force to your current session 
 
 
