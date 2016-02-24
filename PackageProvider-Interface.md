@@ -2,167 +2,32 @@ A OneGet `PackageProvider` that is implemented in PowerShell must be written as 
 
 Overview (c#)
 ```
-string GetPackageProviderName();
-void InitializeProvider(Callback c);
-void GetFeatures(Callback c);
-void GetDynamicOptions(int category, Callback c);
-IEnumerable<string> GetSchemes();
-IEnumerable<string> GetFileExtensions();
+string PackageProviderName;
+string ProviderVersion;
+void InitializeProvider(Request request);
+void GetFeatures(Request request);
+void GetDynamicOptions(string category, Request request);
 
-void AddPackageSource(string name, string location, bool trusted, Callback c);
-bool GetPackageSources(Callback c);
-void RemovePackageSource(string name, Callback c);
+void ResolvePackageSources(Request request);
+void AddPackageSource(string name, string location, bool trusted, Request request);
+void RemovePackageSource(string name, Request request);
 
 int StartFind(Callback c);
 bool CompleteFind(int id, Callback c);
-bool FindPackage(string name, string requiredVersion, string minimumVersion, string maximumVersion, int id, Callback c);
-bool FindPackageByFile(string file, int id, Callback c);
-bool FindPackageByUri(Uri uri, int id, Callback c);
 
-bool GetInstalledPackages(string name, Callback c);
-bool DownloadPackage(string fastPath, string location, Callback c);
-bool GetPackageDependencies(string fastPath, Callback c);
-bool InstallPackage(string fastPath, Callback c);
-bool UninstallPackage(string fastPath, Callback c);
+void FindPackage(string name, string requiredVersion, string minimumVersion, string maximumVersion, int id, Request r)
+void FindPackageByFile(string file, int id, Request request)
+void DownloadPackage(string fastPackageReference, string destLocation, Request request)
+void GetInstalledPackages(string name, string requiredVersion, string minimumVersion, string maximumVersion, Request r)
+void InstallPackage(string fastPackageReference, Request request)
+void UninstallPackage(string fastPackageReference, Request request)
 
 ```
 
 Overview (PowerShell)
 
 ``` PowerShell
-
-function Get-Scheme { 
-	write-output "http"
-	write-output "https"
-	write-output "file"
-}
- 
-function Get-FileExtensions { 
-	write-output "nupkg" 
-}
-
-function Get-Features {
-	write-output "supports-powershellget-packages"
-}
-
-function Download-Package { 
-  param(
-    [string] $fastPath,
-    [string] $location
-  )
-}
-      
-function Get-PackageDependencies{ 
-  param(
-    [string] $fastPath
-  )
-	# write-output new-object SoftwareIdentity( ... ) 
-
-}
-
-function Get-DynamicOptions {
-  param(
-    [OptionCategory] $category
-  )
-
-	# write-output new-object DynamicOption( ... )
-}
-
-
-function Get-PackageProviderName { 
-	Write-output "psget"
-}
-
-function Add-PackageSource { 
-  param(
-    [string] $name,      
-    [string] $location,  
-    [bool] $trusted,     
-    [bool] $validateLocation 
-    )
-} 
-
-
-function Get-PackageSources {
-  param(
-     [string[]] $namesOrLocations  
-  )
-}
-
-function Remove-PackageSource {
-  param(
-    [string] $name  
-  )
-}
-
-function bool Find-Package{
-  param(
-    [string[]] $names, 
-    [string] $requiredVersion,
-    [string] $minimumVersion, 
-    [string] $maximumVersion
-  )
-}
-
-
-function Find-PackageByFile{
-  param( 
-	[string[]] $files
-  )
-}
-
-function FindPackageByUri { 
-  param( 
-    [Uri[]] $uris 
-  )
-}
-
-function GetInstalledPackages { 
-  param(
-    [string[]] $name
-  )
-}
-
-function DownloadPackage { 
-  param(
-    [string] $fastPath, 
-    [string] $location 
-  )
-}
-function GetPackageDependencies { 
-  param( 
-    [string] $fastPath
-  )
-}
-
-function InstallPackage { 
-  param( 
-    [string] $fastPath
-  )
-}
-
-
-function UninstallPackage { 
-  param( 
-    [string] $fastPath
-  )
-}
-
-```
-
-
-PowerShell Module Registration 
-``` powershell
-
-@{
-    ## In a module manifest for a module that is in the PSModulePath you can 
-	## specify the relative paths to the 
-    ## modules that implement OneGet Providers
- 
-   	PrivateData = @{
-		"OneGetModules" = @( ".\MyProvider.psm1" , ".\MyProtocolProvider.psm1")
-	}
-}
+Try out a sample provider: https://github.com/OneGet/MyAlbum-Sample-Provider
 
 ```
 
@@ -753,4 +618,3 @@ There is no return value from this function.
 #### Exceptions 
 If the `PackageProvider` encounters an unexpected error, it should throw an exception.   
 If the provider is asked to uninstall a package is not currently installed, this should not throw an exception. 
-
