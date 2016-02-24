@@ -21,6 +21,10 @@ Cmdlet          Uninstall-Package                                  1.0.0.1    Pa
 Cmdlet          Unregister-PackageSource                           1.0.0.1    PackageManagement
 ```
 
+Also see more references:
+* https://msdn.microsoft.com/en-us/powershell/wmf/oneget_cmdlets.
+* https://technet.microsoft.com/en-us/library/mt422622.aspx
+
 ### Get a list of package providers on your machine
 
 ``` powershell
