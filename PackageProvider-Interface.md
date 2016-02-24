@@ -1,6 +1,7 @@
-A OneGet `PackageProvider` that is implemented in PowerShell must be written as a module that exposes functions with signatures that match the following:
+###Overview (c#)###
+You may try out a sample C# based provider: https://github.com/OneGet/NuGetProvider. To create your own provider, download the sdk https://github.com/OneGet/ProviderSdk, add your business logic and test it. Once you are ready for others to consume your provider, you may follow the guidance  https://github.com/OneGet/oneget/wiki/How-to-submit-your-provider to submit it.
 
-Overview (c#)
+A PackageManagement `PackageProvider` that is implemented in C# must expose functions with signatures that match the following:
 ```
 string PackageProviderName;
 string ProviderVersion;
@@ -24,10 +25,144 @@ void UninstallPackage(string fastPackageReference, Request request)
 
 ```
 
-Overview (PowerShell)
+###Overview (PowerShell)###
+
+For the PowerShell based package provider, you may try out a sample PowerShell based provider: https://github.com/OneGet/MyAlbum-Sample-Provider.
+A PackageManagement `PackageProvider` that is implemented in PowerShell must be written as a module that exposes functions with signatures that match the following:
 
 ``` PowerShell
-Try out a sample provider: https://github.com/OneGet/MyAlbum-Sample-Provider
+
+
+function Get-PackageProviderName
+{
+    #your code
+}
+function Initialize-Provider
+{
+    #your code
+}
+function Get-Feature
+{
+    #your code
+}
+function Get-DynamicOptions
+{
+    param
+    (
+        [Microsoft.PackageManagement.MetaProvider.PowerShell.OptionCategory] 
+        $category
+    )
+    #your code
+}
+function Add-PackageSource
+{
+    [CmdletBinding()]
+    param
+    (
+        [string]
+        $Name,
+         
+        [string]
+        $Location,
+
+        [bool]
+        $Trusted
+    ) 
+    #your code
+}
+
+function Remove-PackageSource
+{ 
+    param
+    (
+        [string]
+        $Name
+    )
+    #your code
+}
+
+function Resolve-PackageSource
+{
+    #your code
+}
+
+function Find-Package { 
+    param(
+        [string] $name,
+        [string] $requiredVersion,
+        [string] $minimumVersion,
+        [string] $maximumVersion
+    )
+    #your code
+}
+
+function Download-Package
+{ 
+    [CmdletBinding()]
+    param
+    (
+        [Parameter(Mandatory=$true)]
+        [ValidateNotNullOrEmpty()]
+        [string]
+        $FastPackageReference,
+
+        [Parameter(Mandatory=$true)]
+        [ValidateNotNullOrEmpty()]
+        [string]
+        $Location
+    )
+    #your code
+}
+
+function Install-Package
+{ 
+    [CmdletBinding()]
+    param
+    (
+        [Parameter(Mandatory=$true)]
+        [ValidateNotNullOrEmpty()]
+        [string]
+        $fastPackageReference
+    )
+    #your code
+}
+
+function UnInstall-Package
+{ 
+    [CmdletBinding()]
+    param
+    (
+        [Parameter(Mandatory=$true)]
+        [ValidateNotNullOrEmpty()]
+        [string]
+        $fastPackageReference
+    )
+    #your code
+}
+
+function Get-InstalledPackage
+{ 
+    [CmdletBinding()]
+    param
+    (
+        [Parameter()]
+        [string]
+        $Name,
+
+        [Parameter()]
+        [string]
+        $RequiredVersion,
+
+        [Parameter()]
+        [string]
+        $MinimumVersion,
+
+        [Parameter()]
+        [string]
+        $MaximumVersion
+    )
+    #your code
+}
 
 ```
 
