@@ -540,6 +540,66 @@ There is no return value from this function.
 If the `PackageProvider` encounters an unexpected error, it should throw an exception. Finding 0 results must not throw an exception.  
 
 
+
+<!-- ------------------------------------------------------------------------ -->
+### Method: `DownloadPackage`
+#### Description
+Download a package    
+
+#### Necessity
+If the `PackageProvider` can save packages, this function must be implemented.
+
+#### Syntax
+``` c#
+void DownloadPackage(string fastPackageReference, string destLocation, Request request)
+
+``` 
+
+``` powershell
+function Download-Package
+{ 
+    [CmdletBinding()]
+    param
+    (
+        [Parameter(Mandatory=$true)]
+        [ValidateNotNullOrEmpty()]
+        [string]
+        $FastPackageReference,
+        [Parameter(Mandatory=$true)]
+        [ValidateNotNullOrEmpty()]
+        [string]
+        $Location
+    )
+```
+
+#### Parameters
+| Parameter | Type | Description |
+| ------- |-------| ---------------------------|
+|`fastPackageReference`|`string`|a string (originally obtained from this `PackageProvider` via a call to one of the `FindPackage*` methods) that the Provider can use to uniquely reconstitute the specific package information. (i.e., the data required to *quickly* find a specific package again, serialized to a string) |
+
+#### Additional Options
+- Dynamic options
+`Request.Options` returns a `Hashtable` of the all the dynamic options passed into the request.
+
+- Powershell Specific options 
+`$request.PSCredential` returns any credential object passed in from the user. Null if not specified 
+
+- .NET Specific options 
+`Request.CredentialName` returns a the name of the credential object passed in from the user. Null if not specified 
+`Request.CredentialPassword` returns a the password (as a `SecureString`) of the credential object passed in from the user. Null if not specified.
+
+#### Response
+For each package saved, the `PackageProvider` must call `request.YieldPackage( )` with the details regarding the package.
+
+- Powershell-specific  
+Instead of calling `$request.YieldPackage( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.SoftwareIdentity` object.
+
+#### Return Value
+There is no return value from this function. 
+
+#### Exceptions 
+If the `PackageProvider` encounters an unexpected error, it should throw an exception.  
+
 <!-- ------------------------------------------------------------------------ -->
 ### Method: `GetInstalledPackages`
 #### Description
