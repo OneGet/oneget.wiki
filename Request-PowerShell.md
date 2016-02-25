@@ -36,10 +36,10 @@ For more other details, see the PSRequest class defined in the [PSRequest class]
 
 
 ###Remarks
-$request.Options return a hash table, where key is a dynamic option name while value contains corresponding data value. Please note there is no type provided. In fact, the data type is **string**, hence provider developer needs to manually cast to a proper type.
+$request.Options return a hash table, where key is a dynamic parameter name while value contains its corresponding data value. Please note there is no data type provided from $request.Options hash table. In fact, all data type is **string**, hence provider developer needs to manually cast the data returned from $request.Options to a proper type.
 
 
-The following example defines the SkipValidate dynamic option in the provider.
+The following example defines the SkipValidate dynamic option in the provider. Its type is Switch.
 ```c#
  public void GetDynamicOptions(string category, Request request)
  {
