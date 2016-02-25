@@ -5,7 +5,7 @@
  
 
 * Managed Languages-specific (C#, etc)  
-  [[Request object|Request-Managed]]<br>
+  [Request object](https://github.com/OneGet/ProviderSdk/blob/master/Sdk/Request.cs)<br>
 
 * PowerShell-specific  
   [[Request object|Request-PowerShell]]<br> 
