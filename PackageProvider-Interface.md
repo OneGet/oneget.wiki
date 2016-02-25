@@ -169,14 +169,14 @@ function Get-InstalledPackage
 
 ## Required Methods
 <!-- ------------------------------------------------------------------------ -->
-### Method: `GetPackageProviderName`
+### Method: `Get-PackageProviderName`
 #### Description
 Returns the name of this `PackageProvider`
 #### Necessity
 This is required. Without this, the `PackageProvider` implementation will not be recognized, and will not load.
 #### Syntax
 ``` c#
-string GetPackageProviderName()
+string PackageProviderName { }
 ``` 
 
 ``` powershell
@@ -205,17 +205,23 @@ This function is required if the `PackageProvider` supports user-specified packa
 
 #### Syntax
 ``` c#
-void AddPackageSource(string name, string location, bool trusted, bool validateLocation, Request request)
+void AddPackageSource(string name, string location, bool trusted, Request request);
+
 ``` 
 
 ``` powershell
-function Add-PackageSource { 
-  param(
-    [string] $name,      
-    [string] $location,  
-    [bool] $trusted,     
-    [bool] $validateLocation 
-    )
+function Add-PackageSource
+{
+    [CmdletBinding()]
+    param
+    (
+        [string]
+        $Name,
+        [string]
+        $Location,
+        [bool]
+        $Trusted
+    ) 
 } 
 ```
 
@@ -225,7 +231,7 @@ function Add-PackageSource {
 |`name`|`string`|the name the user is giving to the package source|
 |`location`|`string`|the location that the source points to. (Uri, Filepath, or any other destination format supported by the package provider)|
 |`trusted`|`bool`|Indicates whether the user trusts packages from this source|
-|`validateLocation`|`bool`|If true, indicates the location should be validated (verified to be an actual workable location) before it is added as a source|
+
 
 #### Response
 If a package source is added or updated, the `PackageProvider` must call `request.YieldPackageSource( )` with the details regarding the package source
@@ -286,20 +292,20 @@ If the `PackageProvider` is does not have a source with that name, no exception 
 
 
 <!-- ------------------------------------------------------------------------ -->
-### Method: `FindPackageByName`
+### Method: `FindPackage`
 #### Description
-Finds packages given 
+Finds packages given name
 
 #### Necessity
 If the `PackageProvider` supports searching for packages given a name, this method is required.
 
 #### Syntax
 ``` c#
-void FindPackageByName(string name, string requiredVersion, string minimumVersion, string maximumVersion, Request request);
+void FindPackage(string name, string requiredVersion, string minimumVersion, string maximumVersion, int id, Request req);
 ``` 
 
 ``` powershell
-function Find-PackageByName { 
+function Find-Package { 
   param(
     [string] $name,      
     [string] $requiredVersion,  
@@ -309,7 +315,7 @@ function Find-PackageByName {
 }
 
 # Alternative, accepts multiple names as first parameter
-function Find-PackageByName { 
+function Find-Package { 
   param(
     [string[]] $names,      
     [string] $requiredVersion,  
@@ -328,6 +334,7 @@ function Find-PackageByName {
 |`requiredVersion`|`string`|the exact version the user is requesting. if this is null or empty, the user has not specified a specific version|
 |`minimumVersion`|`string`|the minimum version the user is requesting. if this is null or empty, the user has not specified a minimum version|
 |`maximumVersion`|`string`|the maximum version the user is requesting. if this is null or empty, the user has not specified a maximum version|
+|`id`|`int`|reserved|
 
 #### Additional Options
 Additional options about the request can be retrieved from the `Request` object.
@@ -367,7 +374,7 @@ If the `PackageProvider` supports searching for packages given a file, this meth
 
 #### Syntax
 ``` c#
-void FindPackageByFile(string filePath, Request request);
+void FindPackageByFile(string file, int id, Request request)
 ``` 
 
 ``` powershell
@@ -391,6 +398,7 @@ function Find-PackageByFile {
 | ------- |-------| ---------------------------|
 |`filePath`|`string`|a singular string file path to resolve to a package. |
 |`filePaths` (PowerShell only)|`string[]`|an array of strings for file paths to resolve to a package.|
+|`id`|`int`|reserved|
 
 #### Additional Options
 Additional options about the request can be retrieved from the `Request` object.
@@ -492,15 +500,28 @@ If the `PackageProvider` can detect if a package is installed, it should impleme
 
 #### Syntax
 ``` c#
-void GetInstalledPackages(string name, Request request);
+void GetInstalledPackages(string name, string requiredVersion, string minimumVersion, string maximumVersion, Request req);
 ``` 
 
 ``` powershell
-function Get-InstalledPackages{ 
-  param(
-    [string] $name   
+function Get-InstalledPackage
+{ 
+    [CmdletBinding()]
+    param
+    (
+        [Parameter()]
+        [string]
+        $Name,
+        [Parameter()]
+        [Version]
+        $RequiredVersion,
+        [Parameter()]
+        [Version]
+        $MinimumVersion,
+        [Parameter()]
+        [Version]
+        $MaximumVersion
     )
-}
 ```
 
 
@@ -508,6 +529,9 @@ function Get-InstalledPackages{
 | Parameter | Type | Description |
 | ------- |-------| ---------------------------|
 |`name`|`string`|a name of a package to match. if this is null or empty, the user did not specify a package to match. |
+|`requiredVersion`|`string`|the exact version the user is requesting. if this is null or empty, the user has not specified a specific version|
+|`minimumVersion`|`string`|the minimum version the user is requesting. if this is null or empty, the user has not specified a minimum version|
+|`maximumVersion`|`string`|the maximum version the user is requesting. if this is null or empty, the user has not specified a maximum version|
 
 #### Additional Options
 Additional options about the request can be retrieved from the `Request` object.
@@ -679,7 +703,7 @@ function Install-Package{
 #### Parameters
 | Parameter | Type | Description |
 | ------- |-------| ---------------------------|
-|`fastPackageReference`|`string`|a string (originally obtained from this `PackageProvider` via a call to one of the `FindPackage*` methods) that the Provider can use to uniquely reconstitute the specific package information. (ie, the data required to *quickly* find a specific package again, serialized to a string) |
+|`fastPackageReference`|`string`|a string (originally obtained from this `PackageProvider` via a call to one of the `FindPackage*` methods) that the Provider can use to uniquely reconstitute the specific package information. (i.e., the data required to *quickly* find a specific package again, serialized to a string) |
 
 #### Additional Options
 - Dynamic options
@@ -728,7 +752,7 @@ function Uninstall-Package{
 #### Parameters
 | Parameter | Type | Description |
 | ------- |-------| ---------------------------|
-|`fastPackageReference`|`string`|a string (originally obtained from this `PackageProvider` via a call to the `GetInstalledPackage` method) that the Provider can use to uniquely reconstitute the specific package information. (ie, the data required to *quickly* find a specific package again, serialized to a string) |
+|`fastPackageReference`|`string`|a string (originally obtained from this `PackageProvider` via a call to the `GetInstalledPackage` method) that the Provider can use to uniquely reconstitute the specific package information. (i.e., the data required to *quickly* find a specific package again, serialized to a string) |
 
 #### Additional Options
 - Dynamic options
