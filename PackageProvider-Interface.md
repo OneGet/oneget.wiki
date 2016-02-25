@@ -4,20 +4,18 @@ You may try out a sample C# based provider: https://github.com/OneGet/NuGetProvi
 A PackageManagement `PackageProvider` that is implemented in C# must expose functions with signatures that match the following:
 ```
 string PackageProviderName;
-string ProviderVersion;
+
 void InitializeProvider(Request request);
 void GetFeatures(Request request);
 void GetDynamicOptions(string category, Request request);
 
-void ResolvePackageSources(Request request);
 void AddPackageSource(string name, string location, bool trusted, Request request);
 void RemovePackageSource(string name, Request request);
-
-int StartFind(Callback c);
-bool CompleteFind(int id, Callback c);
+void ResolvePackageSources(Request request);
 
 void FindPackage(string name, string requiredVersion, string minimumVersion, string maximumVersion, int id, Request r)
-void FindPackageByFile(string file, int id, Request request)
+void FindPackageByFile(string file, int id, Request request);
+void FindPackageByUri(Uri uri, int id, IRequest requestObject);
 void DownloadPackage(string fastPackageReference, string destLocation, Request request)
 void GetInstalledPackages(string name, string requiredVersion, string minimumVersion, string maximumVersion, Request r)
 void InstallPackage(string fastPackageReference, Request request)
@@ -34,135 +32,19 @@ A PackageManagement `PackageProvider` that is implemented in PowerShell must be 
 
 
 function Get-PackageProviderName
-{
-    #your code
-}
 function Initialize-Provider
-{
-    #your code
-}
 function Get-Feature
-{
-    #your code
-}
 function Get-DynamicOptions
-{
-    param
-    (
-        [Microsoft.PackageManagement.MetaProvider.PowerShell.OptionCategory] 
-        $category
-    )
-    #your code
-}
 function Add-PackageSource
-{
-    [CmdletBinding()]
-    param
-    (
-        [string]
-        $Name,
-         
-        [string]
-        $Location,
-
-        [bool]
-        $Trusted
-    ) 
-    #your code
-}
-
 function Remove-PackageSource
-{ 
-    param
-    (
-        [string]
-        $Name
-    )
-    #your code
-}
-
 function Resolve-PackageSource
-{
-    #your code
-}
-
-function Find-Package { 
-    param(
-        [string] $name,
-        [string] $requiredVersion,
-        [string] $minimumVersion,
-        [string] $maximumVersion
-    )
-    #your code
-}
-
+function Find-Package
+function Find-PackageByFile 
+function Find-PackageByUri
 function Download-Package
-{ 
-    [CmdletBinding()]
-    param
-    (
-        [Parameter(Mandatory=$true)]
-        [ValidateNotNullOrEmpty()]
-        [string]
-        $FastPackageReference,
-
-        [Parameter(Mandatory=$true)]
-        [ValidateNotNullOrEmpty()]
-        [string]
-        $Location
-    )
-    #your code
-}
-
 function Install-Package
-{ 
-    [CmdletBinding()]
-    param
-    (
-        [Parameter(Mandatory=$true)]
-        [ValidateNotNullOrEmpty()]
-        [string]
-        $fastPackageReference
-    )
-    #your code
-}
-
 function UnInstall-Package
-{ 
-    [CmdletBinding()]
-    param
-    (
-        [Parameter(Mandatory=$true)]
-        [ValidateNotNullOrEmpty()]
-        [string]
-        $fastPackageReference
-    )
-    #your code
-}
-
 function Get-InstalledPackage
-{ 
-    [CmdletBinding()]
-    param
-    (
-        [Parameter()]
-        [string]
-        $Name,
-
-        [Parameter()]
-        [string]
-        $RequiredVersion,
-
-        [Parameter()]
-        [string]
-        $MinimumVersion,
-
-        [Parameter()]
-        [string]
-        $MaximumVersion
-    )
-    #your code
-}
 
 ```
 
