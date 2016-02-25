@@ -119,7 +119,7 @@ If the `PackageProvider` encounters an unexpected error, it should throw an exce
 #### Description
 Allows the provider to define what features your provider supports.  
 This is primarily for others to leverage your provider. Here is the existing features defined by PackageManagement:
-
+``` PowerShell
     SupportsPowerShellModules = "supports-powershell-modules";    === find, install, powershell modules
     SupportsRegexSearch       = "supports-regex-search";          === support Regualar expression search
     SupportsWildcardSearch    = "supports-wildcard-search";       === support wildcard search
@@ -127,7 +127,7 @@ This is primarily for others to leverage your provider. Here is the existing fea
     SupportedExtensions       = "file-extensions";                === package file extensions, e.g., .msi, .nupkg
     SupportedSchemes          = "uri-schemes";                    === url shemes, e.g., http, https, file
     MagicSignatures           = "magic-signatures";               === bytes at the begining of a package file, .cab, .zip  
-
+```
 #### Necessity
 If the `PackageProvider` requires to define a feature, this function is required.
 
@@ -150,15 +150,16 @@ None.
 None.   
 
 #### Response
- In C#, request.Yield () with a key-value dictionary regarding the feature you are defining.
+ In C#, call request.Yield () with a dictionary regarding the features you are defining.
  In PowerShell, call Write-Output. For example 
+``` PowerShell
        Write-out -InputObject (New-Feature -name "file-extensions" -values @(".png"))
-
+```
 #### Return Value
 There is no return value from this function. 
 
 #### Exceptions 
-If the `PackageProvider` encounters an unexpected error, request.WriteError() or Write-Error for PowerShell. The ongoing operation will continue and error message will be displayed in the PowerShell console.  
+If the `PackageProvider` encounters an unexpected error, call request.WriteError() or Write-Error for PowerShell. The ongoing operation will continue and warning message will be displayed in the PowerShell console.  
 
 <!-- ------------------------------------------------------------------------ -->
 ### Method: `GetDynamicOptions`
@@ -201,7 +202,7 @@ Instead of calling `$request.YieldDynamicOption( )`, PowerShell-based providers 
 There is no return value from this function. 
 
 #### Exceptions 
-If the `PackageProvider` encounters an unexpected error, call request.WriteError() or Write-Error for PowerShell. The ongoing operation will continue bug there are no dynamic options for the category, and error message will be displayed in the PowerShell console.  
+If the `PackageProvider` encounters an unexpected error, call request.WriteError() or Write-Error for PowerShell. The ongoing operation will continue but there are no dynamic options for the category, and error message will be displayed in the PowerShell console.  
 
 <!-- ------------------------------------------------------------------------ -->
 
@@ -303,20 +304,16 @@ If the `PackageProvider` is unable to remove the source, it should throw an exce
 If the `PackageProvider` is does not have a source with that name, no exception should be thrown.
 
 <!-- ------------------------------------------------------------------------ -->
-
 ### Method: `ResolvePackageSources`
-
-#### Description:
-Removes an existing package source.
-
-Package Sources are always managed by the `PackageProvider`. 
+#### Description
+Resolves the registered package sources that this provider is aware of.    
 
 #### Necessity
-This function is required if the `PackageProvider` supports user-specified package sources
+If the `PackageProvider` supports user-specified package sources, this function should be implemented.
 
 #### Syntax
 ``` c#
-void ResolvePackageSources(NuGetRequest request)
+void ResolvePackageSources(Request request)
 ``` 
 
 ``` powershell
@@ -325,44 +322,6 @@ function Resolve-PackageSource {
     )
 } 
 ```
-
-#### Parameters
-| Parameter | Type | Description |
-| ------- |-------| ---------------------------|
-|`name`|`string`|the name of the package source the user wants to remove|
-
-#### Response
-If a package source is removed the `PackageProvider` must call `request.YieldPackageSource( )` with the details regarding the package source that was removed.
-
-- Powershell-specific  
-Instead of calling `$request.YieldPackageSource( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.PackageSource` object.
-
-#### Return Value
-There is no return value from this function.
-
-#### Exceptions 
-If the `PackageProvider` is unable to remove the source, it should throw an exception.
-If the `PackageProvider` is does not have a source with that name, no exception should be thrown.
-
-
-<!-- ------------------------------------------------------------------------ -->
-### Method: `GetPackageSources`
-#### Description
-Gets the registered package sources that this provider is aware of.    
-
-#### Necessity
-If the `PackageProvider` supports user-specified package sources, this function should be implemented.
-
-#### Syntax
-``` c#
-void GetPackageSources(Request request);
-``` 
-
-``` powershell
-function Get-PackageSources{ 
-  param(
-  )
-}
 ```
 
 
