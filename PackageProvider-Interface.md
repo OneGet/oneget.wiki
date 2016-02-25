@@ -69,7 +69,7 @@ function Get-PackageProviderName { }
 As `string` representing the name for this package provider. This value is exposed to the user.
 
 #### Exceptions 
-If the `PackageProvider` has a failure, it should throw an exception.
+If the `PackageProvider` has a failure, it should throw an exception. However if an exception or Write-Error from this function, the provider will not be loaded.  
 
 #### Remarks
 Due to security reasons, PackageManagement requires provider binary to contain a provider.manifest. For more information on how to build a provider with provider.manifest injected, see the .csproj project files on https://github.com/OneGet/ProviderSdk.
@@ -111,7 +111,7 @@ None.
 There is no return value from this function. 
 
 #### Exceptions 
-If the `PackageProvider` encounters an unexpected error, it should throw an exception. If an exception is thrown from this function, the provider will not be loaded.  
+If the `PackageProvider` encounters an unexpected error, it should throw an exception. The PackageManagement will continue trying to load the provider.
 
 <!-- ------------------------------------------------------------------------ -->
 
@@ -322,8 +322,6 @@ function Resolve-PackageSource {
     )
 } 
 ```
-```
-
 
 #### Parameters
 None.
@@ -332,7 +330,7 @@ None.
 None.   
 
 #### Response
-For each installed package found, the `PackageProvider` must call `request.YieldPackageSource( )` with the details of the dynamic option.
+For each package source that the provider can handle, the `PackageProvider` must call `request.YieldPackageSource( )`.
 
 - Powershell-specific  
 Instead of calling `$request.YieldPackageSource( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.PackageSource` object.
