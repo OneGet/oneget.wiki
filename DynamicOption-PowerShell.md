@@ -43,4 +43,5 @@ The following example shows how to define a dynamic option.  "-Destination" is r
             }
         }
 ```
-Please see [Remarks here](https://github.com/OneGet/oneget/wiki/Request-PowerShell) for retrieving dynamic option parameters.
+
+For how to retrieve values of dynamic parameters, please refer to [Remarks section](https://github.com/OneGet/oneget/wiki/Request-PowerShell).
