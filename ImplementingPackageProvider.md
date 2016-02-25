@@ -1,8 +1,8 @@
 * Specifications for  
-  [[PackageProvider Interface|PackageProvider-Interface]]<br> 
+  [[PackageProvider API|PackageProvider-Interface]]<br> 
   [[OptionCategory enum|OptionCategory]]<br> 
   [[OptionType enum|OptionType]]<br> 
-  [[InstallationStatus enum|InstallationStatus]]<br> 
+ 
 
 * Managed Languages-specific (C#, etc)  
   [[Request object|Request-Managed]]<br>
