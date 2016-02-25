@@ -42,16 +42,16 @@ function Find-Package
 function Find-PackageByFile 
 function Find-PackageByUri
 function Download-Package
+function Get-InstalledPackage
 function Install-Package
 function UnInstall-Package
-function Get-InstalledPackage
 
 ```
 
 
 ## Required Methods
 <!-- ------------------------------------------------------------------------ -->
-### Method: `Get-PackageProviderName`
+### Method: `PackageProviderName`
 #### Description
 Returns the name of this `PackageProvider`
 #### Necessity
@@ -71,8 +71,166 @@ As `string` representing the name for this package provider. This value is expos
 #### Exceptions 
 If the `PackageProvider` has a failure, it should throw an exception.
 
+#### Remarks
+Due to security reasons, PackageManagement requires C#-based providers to contain a provider.manifest. For more information on how to build a provider with provider.manifest injected, see the .csproj project files on https://github.com/OneGet/ProviderSdk.
+
+
 
 ## Optional Methods
+<!-- ------------------------------------------------------------------------ -->
+
+### Method: `InitializeProvider`
+#### Description
+Allows the provider to do one-time initialization.    
+
+#### Necessity
+If the `PackageProvider` requires one-time initialization at provider load-time, this function is required.
+
+#### Syntax
+``` c#
+void InitializeProvider(Request request);
+``` 
+
+``` powershell
+function Initialize-Provider{ 
+  param(
+  )
+}
+```
+
+#### Parameters
+None.
+
+#### Additional Options
+None.   
+
+#### Response
+None.
+
+#### Return Value
+There is no return value from this function. 
+
+#### Exceptions 
+If the `PackageProvider` encounters an unexpected error, it should throw an exception. If an exception is thrown from this function, the provider will not be loaded.  
+
+<!-- ------------------------------------------------------------------------ -->
+
+### Method: `GetFeatures`
+#### Description
+Allows the provider to do one-time initialization.    
+
+#### Necessity
+If the `PackageProvider` requires one-time initialization at provider load-time, this function is required.
+
+#### Syntax
+``` c#
+void GetFeatures(Request request)
+``` 
+
+``` powershell
+function Get-Feature{ 
+  param(
+  )
+}
+```
+
+#### Parameters
+None.
+
+#### Additional Options
+None.   
+
+#### Response
+None.
+
+#### Return Value
+There is no return value from this function. 
+
+#### Exceptions 
+If the `PackageProvider` encounters an unexpected error, it should throw an exception. If an exception is thrown from this function, the provider will not be loaded.  
+
+<!-- ------------------------------------------------------------------------ -->
+
+### Method: `GetDynamicOptions`
+#### Description
+Allows the provider to do one-time initialization.    
+
+#### Necessity
+If the `PackageProvider` requires one-time initialization at provider load-time, this function is required.
+
+#### Syntax
+``` c#
+void GetDynamicOptions(string category, Request request);
+``` 
+
+``` powershell
+function Get-DynamicOptions
+{
+    param
+    (
+        [Microsoft.PackageManagement.MetaProvider.PowerShell.OptionCategory] 
+        $category
+    )
+}
+```
+
+#### Parameters
+None.
+
+#### Additional Options
+None.   
+
+#### Response
+None.
+
+#### Return Value
+There is no return value from this function. 
+
+#### Exceptions 
+If the `PackageProvider` encounters an unexpected error, it should throw an exception. If an exception is thrown from this function, the provider will not be loaded.  
+
+<!-- ------------------------------------------------------------------------ -->
+### Method: `GetDynamicOptions`
+#### Description
+Gets the dynamic options for a specified operation   
+
+#### Necessity
+If the `PackageProvider` wishes to allow the user to specify additional options, this function must be implemented.
+
+#### Syntax
+``` c#
+void GetDynamicOptions(OptionCategory category, Request request);
+``` 
+
+``` powershell
+function Get-Options{ 
+  param(
+    [OptionCategory] $category      
+    )
+}
+```
+
+
+#### Parameters
+| Parameter | Type | Description |
+| ------- |-------| ---------------------------|
+|`category`|`OptionCategory`|the category of options that the host is requesting (See [[OptionCategory enum|OptionCategory]])|
+
+#### Additional Options
+None.   
+
+#### Response
+For each installed package found, the `PackageProvider` must call `request.YieldDynamicOption( )` with the details of the dynamic option.
+
+- Powershell-specific  
+Instead of calling `$request.YieldDynamicOption( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.DynamicOption` object.
+
+#### Return Value
+There is no return value from this function. 
+
+#### Exceptions 
+If the `PackageProvider` encounters an unexpected error, it should throw an exception. If there are no dynamic options for the category, this must not throw an exception. 
+
 <!-- ------------------------------------------------------------------------ -->
 
 ### Method: `AddPackageSource`
@@ -172,6 +330,87 @@ There is no return value from this function.
 If the `PackageProvider` is unable to remove the source, it should throw an exception.
 If the `PackageProvider` is does not have a source with that name, no exception should be thrown.
 
+<!-- ------------------------------------------------------------------------ -->
+
+### Method: `ResolvePackageSources`
+
+#### Description:
+Removes an existing package source.
+
+Package Sources are always managed by the `PackageProvider`. 
+
+#### Necessity
+This function is required if the `PackageProvider` supports user-specified package sources
+
+#### Syntax
+``` c#
+void ResolvePackageSources(NuGetRequest request)
+``` 
+
+``` powershell
+function Resolve-PackageSource { 
+  param(     
+    )
+} 
+```
+
+#### Parameters
+| Parameter | Type | Description |
+| ------- |-------| ---------------------------|
+|`name`|`string`|the name of the package source the user wants to remove|
+
+#### Response
+If a package source is removed the `PackageProvider` must call `request.YieldPackageSource( )` with the details regarding the package source that was removed.
+
+- Powershell-specific  
+Instead of calling `$request.YieldPackageSource( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.PackageSource` object.
+
+#### Return Value
+There is no return value from this function.
+
+#### Exceptions 
+If the `PackageProvider` is unable to remove the source, it should throw an exception.
+If the `PackageProvider` is does not have a source with that name, no exception should be thrown.
+
+
+<!-- ------------------------------------------------------------------------ -->
+### Method: `GetPackageSources`
+#### Description
+Gets the registered package sources that this provider is aware of.    
+
+#### Necessity
+If the `PackageProvider` supports user-specified package sources, this function should be implemented.
+
+#### Syntax
+``` c#
+void GetPackageSources(Request request);
+``` 
+
+``` powershell
+function Get-PackageSources{ 
+  param(
+  )
+}
+```
+
+
+#### Parameters
+None.
+
+#### Additional Options
+None.   
+
+#### Response
+For each installed package found, the `PackageProvider` must call `request.YieldPackageSource( )` with the details of the dynamic option.
+
+- Powershell-specific  
+Instead of calling `$request.YieldPackageSource( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.PackageSource` object.
+
+#### Return Value
+There is no return value from this function. 
+
+#### Exceptions 
+If the `PackageProvider` encounters an unexpected error, it should throw an exception. If there are no registered package sources for this proivder, this must not throw an exception.  
 
 <!-- ------------------------------------------------------------------------ -->
 ### Method: `FindPackage`
@@ -442,125 +681,6 @@ There is no return value from this function.
 If the `PackageProvider` encounters an unexpected error, it should throw an exception. Finding 0 results must not throw an exception.  
 
 <!-- ------------------------------------------------------------------------ -->
-### Method: `GetDynamicOptions`
-#### Description
-Gets the dynamic options for a specified operation   
-
-#### Necessity
-If the `PackageProvider` wishes to allow the user to specify additional options, this function must be implemented.
-
-#### Syntax
-``` c#
-void GetDynamicOptions(OptionCategory category, Request request);
-``` 
-
-``` powershell
-function Get-Options{ 
-  param(
-    [OptionCategory] $category      
-    )
-}
-```
-
-
-#### Parameters
-| Parameter | Type | Description |
-| ------- |-------| ---------------------------|
-|`category`|`OptionCategory`|the category of options that the host is requesting (See [[OptionCategory enum|OptionCategory]])|
-
-#### Additional Options
-None.   
-
-#### Response
-For each installed package found, the `PackageProvider` must call `request.YieldDynamicOption( )` with the details of the dynamic option.
-
-- Powershell-specific  
-Instead of calling `$request.YieldDynamicOption( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.DynamicOption` object.
-
-#### Return Value
-There is no return value from this function. 
-
-#### Exceptions 
-If the `PackageProvider` encounters an unexpected error, it should throw an exception. If there are no dynamic options for the category, this must not throw an exception.  
-
-<!-- ------------------------------------------------------------------------ -->
-### Method: `GetPackageSources`
-#### Description
-Gets the registered package sources that this provider is aware of.    
-
-#### Necessity
-If the `PackageProvider` supports user-specified package sources, this function should be implemented.
-
-#### Syntax
-``` c#
-void GetPackageSources(Request request);
-``` 
-
-``` powershell
-function Get-PackageSources{ 
-  param(
-  )
-}
-```
-
-
-#### Parameters
-None.
-
-#### Additional Options
-None.   
-
-#### Response
-For each installed package found, the `PackageProvider` must call `request.YieldPackageSource( )` with the details of the dynamic option.
-
-- Powershell-specific  
-Instead of calling `$request.YieldPackageSource( )`, PowerShell-based providers can simply `Write-Output` an instance of a `Microsoft.OneGet.PowerShell.PackageSource` object.
-
-#### Return Value
-There is no return value from this function. 
-
-#### Exceptions 
-If the `PackageProvider` encounters an unexpected error, it should throw an exception. If there are no registered package sources for this proivder, this must not throw an exception.  
-
-<!-- ------------------------------------------------------------------------ -->
-### Method: `InitializeProvider`
-#### Description
-Allows the provider to do one-time initialization.    
-
-#### Necessity
-If the `PackageProvider` requires one-time initialization at provider load-time, this function is required.
-
-#### Syntax
-``` c#
-void InitializeProvider(Request request);
-``` 
-
-``` powershell
-function Initialize-Provider{ 
-  param(
-  )
-}
-```
-
-
-#### Parameters
-None.
-
-#### Additional Options
-None.   
-
-#### Response
-None.
-
-#### Return Value
-There is no return value from this function. 
-
-#### Exceptions 
-If the `PackageProvider` encounters an unexpected error, it should throw an exception. If an exception is thrown from this function, the provider will not be loaded.  
-
-
-
-<!-- ------------------------------------------------------------------------ -->
 ### Method: `InstallPackage`
 #### Description
 Installs a package    
@@ -580,7 +700,6 @@ function Install-Package{
   )
 }
 ```
-
 
 #### Parameters
 | Parameter | Type | Description |
