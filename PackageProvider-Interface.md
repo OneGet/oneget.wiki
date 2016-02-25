@@ -72,7 +72,7 @@ As `string` representing the name for this package provider. This value is expos
 If the `PackageProvider` has a failure, it should throw an exception.
 
 #### Remarks
-Due to security reasons, PackageManagement requires C#-based providers to contain a provider.manifest. For more information on how to build a provider with provider.manifest injected, see the .csproj project files on https://github.com/OneGet/ProviderSdk.
+Due to security reasons, PackageManagement requires provider binary to contain a provider.manifest. For more information on how to build a provider with provider.manifest injected, see the .csproj project files on https://github.com/OneGet/ProviderSdk.
 
 
 
@@ -117,10 +117,19 @@ If the `PackageProvider` encounters an unexpected error, it should throw an exce
 
 ### Method: `GetFeatures`
 #### Description
-Allows the provider to do one-time initialization.    
+Allows the provider to define what features your provider supports.  
+This is primarily for others to leverage your provider. Here is the existing features defined by PackageManagement:
+
+    SupportsPowerShellModules = "supports-powershell-modules";    === find, install, powershell modules
+    SupportsRegexSearch       = "supports-regex-search";          === support Regualar expression search
+    SupportsWildcardSearch    = "supports-wildcard-search";       === support wildcard search
+
+    SupportedExtensions       = "file-extensions";                === package file extensions, e.g., .msi, .nupkg
+    SupportedSchemes          = "uri-schemes";                    === url shemes, e.g., http, https, file
+    MagicSignatures           = "magic-signatures";               === bytes at the begining of a package file, .cab, .zip  
 
 #### Necessity
-If the `PackageProvider` requires one-time initialization at provider load-time, this function is required.
+If the `PackageProvider` requires to define a feature, this function is required.
 
 #### Syntax
 ``` c#
@@ -141,53 +150,15 @@ None.
 None.   
 
 #### Response
-None.
+ In C#, request.Yield () with a key-value dictionary regarding the feature you are defining.
+ In PowerShell, call Write-Output. For example 
+       Write-out -InputObject (New-Feature -name "file-extensions" -values @(".png"))
 
 #### Return Value
 There is no return value from this function. 
 
 #### Exceptions 
-If the `PackageProvider` encounters an unexpected error, it should throw an exception. If an exception is thrown from this function, the provider will not be loaded.  
-
-<!-- ------------------------------------------------------------------------ -->
-
-### Method: `GetDynamicOptions`
-#### Description
-Allows the provider to do one-time initialization.    
-
-#### Necessity
-If the `PackageProvider` requires one-time initialization at provider load-time, this function is required.
-
-#### Syntax
-``` c#
-void GetDynamicOptions(string category, Request request);
-``` 
-
-``` powershell
-function Get-DynamicOptions
-{
-    param
-    (
-        [Microsoft.PackageManagement.MetaProvider.PowerShell.OptionCategory] 
-        $category
-    )
-}
-```
-
-#### Parameters
-None.
-
-#### Additional Options
-None.   
-
-#### Response
-None.
-
-#### Return Value
-There is no return value from this function. 
-
-#### Exceptions 
-If the `PackageProvider` encounters an unexpected error, it should throw an exception. If an exception is thrown from this function, the provider will not be loaded.  
+If the `PackageProvider` encounters an unexpected error, request.WriteError() or Write-Error for PowerShell. The ongoing operation will continue and error message will be displayed in the PowerShell console.  
 
 <!-- ------------------------------------------------------------------------ -->
 ### Method: `GetDynamicOptions`
@@ -205,7 +176,8 @@ void GetDynamicOptions(OptionCategory category, Request request);
 ``` powershell
 function Get-Options{ 
   param(
-    [OptionCategory] $category      
+        [Microsoft.PackageManagement.MetaProvider.PowerShell.OptionCategory] 
+        $category      
     )
 }
 ```
@@ -229,7 +201,7 @@ Instead of calling `$request.YieldDynamicOption( )`, PowerShell-based providers 
 There is no return value from this function. 
 
 #### Exceptions 
-If the `PackageProvider` encounters an unexpected error, it should throw an exception. If there are no dynamic options for the category, this must not throw an exception. 
+If the `PackageProvider` encounters an unexpected error, call request.WriteError() or Write-Error for PowerShell. The ongoing operation will continue bug there are no dynamic options for the category, and error message will be displayed in the PowerShell console.  
 
 <!-- ------------------------------------------------------------------------ -->
 
