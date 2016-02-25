@@ -32,4 +32,50 @@ In PowerShell, the `Request` is exposed to the PowerShell session as `$request` 
 |`PackageManagementService`| `PackageManagementService` | returns a reference to the [[PackageManagementService|PackageManagementService]] |
 
 
-For methods and other details, see the PSRequest class defined here (https://github.com/OneGet/oneget/blob/master/Providers/Inbox/PowerShell.MetaProvider/Request.cs).
+For more other details, see the PSRequest class defined in the [PSRequest class] (https://github.com/OneGet/oneget/blob/master/Providers/Inbox/PowerShell.MetaProvider/Request.cs).
+
+
+###Remarks
+$request.Options return a hash table, where key is a dynamic option name while value contains corresponding data value. Please note there is no type provided. In fact, the data type is **string**, hence provider developer needs to manually cast to a proper type.
+
+
+The following example defines the SkipValidate dynamic option in the provider.
+```c#
+ public void GetDynamicOptions(string category, Request request)
+ {
+
+    case "source":
+        request.YieldDynamicOption("SkipValidate", Constants.OptionType.Switch, false);
+        break;
+     ...
+ }
+
+```
+
+When you want to check whether a user specifies -SkipValidate in the cmdlet or not, you need to convert the string type to boolean. 
+```c#
+      SkipValidate = new Lazy<bool>(() => GetOptionValue("SkipValidate").IsTrue());
+
+      internal static bool IsTrue(this string text)
+      {
+            return !String.IsNullOrWhiteSpace(text) && text.Equals("true", StringComparison.CurrentCultureIgnoreCase);
+      }
+
+
+```    
+In PowerShell, you may do something like below:
+``` PowerShell
+    # get the cmdlet properties
+    $Options = $request.Options
+    if($Options.ContainsKey('SkipValidate'))
+    {
+        $SkipValidate= $Options['SkipValidate']
+
+        if($SkipValidate -eq 'true')
+        {
+            $SkipValidate = $true
+        }
+        $SkipValidate= $false        
+     }
+
+```
