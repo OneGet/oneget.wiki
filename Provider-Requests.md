@@ -10,10 +10,10 @@ Package Manager | Assigned To | Project Page | Notes
 ------------ | ------------- | ------------- | ------------- 
 BootStrap | @FearTheCowboy | [OneGet](https://github.com/oneget/oneget)| Included in OneGet core. Set to `automation-only`
 Container | OneGet team | [PowerShell Gallery](http://www.powershellgallery.com/packages/ContainerProvider/) | Container provider to discover/download/install Windows container OS WIM images.
-PSModule | manikb | inbox since Win10 | PowerShell Get package manager for powershell modules.
+PowerShellGet | manikb | inbox since Win10 | PowerShell Get package manager for powershell modules.
 MSI | @FearTheCowboy | [OneGet](https://github.com/oneget/oneget) | Included in OneGet core 
 MSU | @FearTheCowboy | [OneGet](https://github.com/oneget/oneget)| Included in OneGet core 
-ARP (Add/remove programs) | @FearTheCowboy | [OneGet](https://github.com/oneget/oneget)| Included in OneGet core -- Does not currently support installation, just removal. 
+Programs | @FearTheCowboy | [OneGet](https://github.com/oneget/oneget)| Included in OneGet core -- Does not currently support installation, just removal. 
 EXE | unassigned | (none) | Should detect known EXE installers to provide consistent usage.( ie, detecting NSIS packages, InstallShield packages, etc...)
 [NuGet](http://nuget.org/) | @quoctruong | [OneGet/NuGet](https://github.com/OneGet/NuGetProvider) | Bootstraps off the web. 
 Chocolatey Prototype| @FearTheCowboy | [OneGet/chocolateyprototype](https://github.com/OneGet/chocolateyprototype) | Current implementation is a prototype.
