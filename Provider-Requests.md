@@ -19,6 +19,7 @@ EXE | unassigned | (none) | Should detect known EXE installers to provide consis
 Chocolatey Prototype| @FearTheCowboy | [OneGet/chocolateyprototype](https://github.com/OneGet/chocolateyprototype) | Current implementation is a prototype.
 [Chocolatey](http://chocolatey.org/) | @ferventcoder| [chocolatey/chocolatey-oneget](https://github.com/chocolatey/chocolatey-oneget) | Chocolatey provider in-progress.
 Github Gist | @dfinke | [PowerShell Gallery](http://www.powershellgallery.com/packages/GistProvider/) | A package provider that pulls packages from github gists! 
+[GitLab](https://about.gitlab.com) | @akamac | [akamac/GitLabProvider](https://github.com/akamac/GitLabProvider) | Install PowerShell modules from a hosted GitLab server 
 WindowsUpdate | unassigned| (none) | `Idea` A package manager for Windows Update (and supports WSUS) to find and install updates for Windows. from @p0w3rsh3ll:  I'd split WindowsUpdate into: WSUS catalog (on-premise), Windows Update and Microsoft Update. http://t.co/fcMBVWwc71
 WindowsStore | unassigned | (none) | `Idea` A package manager for Windows Store Applications (.appx)
 [Cygwin](https://www.cygwin.com/) | @KirkMunro | (none) | support for installing packages into a cygwin installation.
