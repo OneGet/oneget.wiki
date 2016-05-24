@@ -62,3 +62,6 @@ We do not want to wrap Microsoft.PackageManagement.NuGetProvider.dll and nuget.e
 
 ## Why I do not see nuget.org listed as the default package source for NuGet provider?
 When you first bootstrap and install NuGet provider, we do not assign any default NuGet repositories, including nuget.org.  This is because for some enterprise cases, they may set their own NuGet web server as the default, instead of nuget.org.  This is to reinforce users to explicitly choose which NuGet sites they intend to use. To use nuget.org, you can call 'register-PackageSource -provider NuGet -name nugetRepository -location http://www.nuget.org/api/v2' at the PowerShell console.
+
+## What's the difference between Register-PSRepository and Register-PackageSource?
+Register-PSRepository is not a OneGet cmdlet, it is a PowerShellGet cmdlet. PowerShellGet is a OneGet provider that manages PowerShell artifacts. The Register-PSRepository actually uses the Register-PackageSource under the hood with the provider as PowerShellGet. This is why after you do a Register-PSRepository, you can see the same source registered under PowerShellGet when you run Get-PackageSource.
