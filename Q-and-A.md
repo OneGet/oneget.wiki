@@ -68,3 +68,5 @@ Register-PSRepository is not a OneGet cmdlet, it is a PowerShellGet cmdlet. Powe
 
 ## How do I install a package provider such as NuGet provider if I do not have Internet connection on my box?
 You can download NuGet provider using another machine with Internet connection with the command ```Install-PackageProvider NuGet```. Then you can find NuGet provider under either ```$env:ProgramFiles\PackageManagement\ProviderAssemblies\nuget``` or ```$env:LOCALAPPDATA\PackageManagement\ProviderAssemblies\nuget```. Now you can copy the binaries over to a folder or network share location that your offline machine (the one without Internet connection) have access too and install NuGet provider with ```Install-PackageProvider NuGet -Source <Path to folder>```
+
+Also see the "Detailed Description" section in https://technet.microsoft.com/en-us/library/mt676543.aspx 
