@@ -65,3 +65,6 @@ When you first bootstrap and install NuGet provider, we do not assign any defaul
 
 ## What's the difference between Register-PSRepository and Register-PackageSource?
 Register-PSRepository is not a OneGet cmdlet, it is a PowerShellGet cmdlet. PowerShellGet is a OneGet provider that manages PowerShell artifacts. The Register-PSRepository actually uses the Register-PackageSource under the hood with the provider as PowerShellGet. This is why after you do a Register-PSRepository, you can see the same source registered under PowerShellGet when you run Get-PackageSource.
+
+## How do I install a package provider such as NuGet provider if I do not have Internet connection on my box?
+You can download NuGet provider using another machine with Internet connection with the command ```Install-PackageProvider NuGet```. Then you can find NuGet provider under either ```$env:ProgramFiles\PackageManagement\ProviderAssemblies\nuget``` or ```$env:LOCALAPPDATA\PackageManagement\ProviderAssemblies\nuget```. Now you can copy the binaries over to a folder or network share location that your offline machine (the one without Internet connection) have access too and install NuGet provider with ```Install-PackageProvider NuGet -Source <Path to folder>```
