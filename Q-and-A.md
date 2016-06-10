@@ -69,4 +69,77 @@ Register-PSRepository is not a OneGet cmdlet, it is a PowerShellGet cmdlet. Powe
 ## How do I install a package provider such as NuGet provider if I do not have Internet connection on my box?
 You can download NuGet provider using another machine with Internet connection with the command ```Install-PackageProvider NuGet```. Then you can find NuGet provider under either ```$env:ProgramFiles\PackageManagement\ProviderAssemblies\nuget``` or ```$env:LOCALAPPDATA\PackageManagement\ProviderAssemblies\nuget```. Now you can copy the binaries over to a folder or network share location that your offline machine (the one without Internet connection) have access too and install NuGet provider with ```Install-PackageProvider NuGet -Source <Path to folder>```
 
-Also see the "Detailed Description" section in https://technet.microsoft.com/en-us/library/mt676543.aspx 
+Also see the "Detailed Description" section in https://technet.microsoft.com/en-us/library/mt676543.aspx. 
+
+
+## How many ways out there to find items in PSGallery?
+
+Find-Module usage:
+(a)	We have added parameters like -DSCResource, -Command, -RoleCapability, -Includes to help with discovery.
+(b)	We have -Tag / -Filter that we plan to use for cases that may arise after WS2016 RTM ships
+(c)	DSCResources/Cmdlets/Functions/JEA RoleCapabilities can be discovered using the specific parameter as described in (a) or using Tag as shown below.
+(d)	Here is how the usage looks like
+```
+PS C:\> find-module -DscResource xArchive
+
+Version    Name                                Repository           Description                                                                                                                             
+-------    ----                                ----------           -----------     
+3.10.0.0   xPSDesiredStateConfiguration        PSGallery            The xPSDesiredStateConfiguration module is a part of the Windows PowerShell Desired State Configuration (DSC) Resource Kit, which is ...
+
+
+PS C:\> find-module -Tag "PSDSCResource_xArchive"
+Version    Name                                Repository           Description                                                                                                                             
+-------    ----                                ----------           -----------                                                                                                                             
+3.10.0.0   xPSDesiredStateConfiguration        PSGallery            The xPSDesiredStateConfiguration module is a part of the Windows PowerShell Desired State Configuration (DSC) Resource Kit, which is ...
+
+PS C:\> find-module -command "Get-SteroidsAST"
+
+Version    Name                                Repository           Description                                                                                                                             
+-------    ----                                ----------           -----------                                                                                                                             
+2.5.2.0    ISESteroids                         PSGallery            Extension for PowerShell ISE 3.0 and better                                                                                             
+
+
+
+PS C:\> find-module -Tag "PSCommand_Get-SteroidsAST"
+
+Version    Name                                Repository           Description                                                                                                                             
+-------    ----                                ----------           -----------                                                                                                                             
+2.5.2.0    ISESteroids                         PSGallery            Extension for PowerShell ISE 3.0 and better                                                                                             
+ 
+
+
+PS C:\> find-module -Includes Cmdlet | select -first 2
+
+Version    Name                                Repository           Description                                                                                                                             
+-------    ----                                ----------           -----------                                                                                                                             
+1.0.9      AzureRM.profile                     PSGallery            Microsoft Azure PowerShell - Profile credential management cmdlets for Azure Resource Manager                                           
+1.1.3      Azure.Storage                       PSGallery            Microsoft Azure PowerShell - Storage service cmdlets. Manages blobs, queues, tables and files in Microsoft Azure storage accounts       
+
+
+
+PS C:\> find-module -Tag "PSIncludes_Cmdlet" | select -first 2
+
+Version    Name                                Repository           Description                                                                                                                             
+-------    ----                                ----------           -----------                                                                                                                             
+1.0.9      AzureRM.profile                     PSGallery            Microsoft Azure PowerShell - Profile credential management cmdlets for Azure Resource Manager                                           
+1.1.3      Azure.Storage                       PSGallery            Microsoft Azure PowerShell - Storage service cmdlets. Manages blobs, queues, tables and files in Microsoft Azure storage accounts       
+
+
+PS C:\> find-module -Includes Function | select -first 2
+
+Version    Name                                Repository           Description                                                                                                                             
+-------    ----                                ----------           -----------                                                                                                                             
+1.7.3      Posh-SSH                            PSGallery            Provide SSH functionality for executing commands against remote hosts.                                                                  
+1.5.0      AzureRM                             PSGallery            Azure Resource Manager Module                                                                                                           
+
+
+
+PS C:\> find-module -Tag "PSIncludes_Function" | select -first 2
+
+Version    Name                                Repository           Description                                                                                                                             
+-------    ----                                ----------           -----------                                                                                                                             
+1.7.3      Posh-SSH                            PSGallery            Provide SSH functionality for executing commands against remote hosts.                                                                  
+1.5.0      AzureRM                             PSGallery            Azure Resource Manager Module 
+
+````
+
