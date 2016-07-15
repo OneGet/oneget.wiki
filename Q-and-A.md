@@ -67,7 +67,21 @@ When you first bootstrap and install NuGet provider, we do not assign any defaul
 Register-PSRepository is not a OneGet cmdlet, it is a PowerShellGet cmdlet. PowerShellGet is a OneGet provider that manages PowerShell artifacts. The Register-PSRepository actually uses the Register-PackageSource under the hood with the provider as PowerShellGet. This is why after you do a Register-PSRepository, you can see the same source registered under PowerShellGet when you run Get-PackageSource.
 
 ## How do I install a package provider such as NuGet provider if I do not have Internet connection on my box?
-You can download NuGet provider using another machine with Internet connection with the command ```Install-PackageProvider NuGet```. Then you can find NuGet provider under either ```$env:ProgramFiles\PackageManagement\ProviderAssemblies\nuget``` or ```$env:LOCALAPPDATA\PackageManagement\ProviderAssemblies\nuget```. Now you can copy the binaries over to a folder or network share location that your offline machine (the one without Internet connection) have access too and install NuGet provider with ```Install-PackageProvider NuGet -Source <Path to folder>```
+
+In order to use PowerShellGet (e.g. Find-Module  xjea), you need to have the NuGet provider installed on your system because PowerShellGet uses NuGet to find and download modules.
+Under the system without internet connection, you need to find a machine that has the internet to download the NuGet first and save it to a shared location. Here are a few steps to allow intranet computers to use OneGet:
+
+1.	Download the NuGet provider using another computer that has an internet connection by using ```Install-PackageProvider -Name NuGet ```.
+2.	Find the NuGet provider you just installed under either  
+```
+$env:ProgramFiles\PackageManagement\ProviderAssemblies\nuget  or  $env:LOCALAPPDATA\PackageManagement\ProviderAssemblies\nuget.
+```
+3.	Copy the binaries to a folder or network share location that the intranet computer can access. Let’s say ```\\sharedserver\NuGet\Microsoft.PackageManagement.NuGetProvider.dll```.
+4.	Go to your machine that does not have the internet. You can use Find-PackageProvider -Source \\sharedserver\NuGet to find the NuGet provider and then use InstallPackageProivder -Source \\sharedserver\NuGet to install it. 
+
+5.	The other workaround is that, you simply copy the Microsoft.PackageManagement.NuGetProvider.dll to your machine without Internet connection under ```$env:ProgramFiles\PackageManagement\ReferenceAssemblies\<ProviderName>\<ProviderVersion>```
+
+6.	Launch PowerShell session and type Get-PackageProvider, you should see NuGet provider is listed.
 
 Also see the "Detailed Description" section in https://technet.microsoft.com/en-us/library/mt676543.aspx. 
 
