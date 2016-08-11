@@ -22,7 +22,7 @@ Cmdlet          Unregister-PackageSource                           1.0.0.1    Pa
 ```
 
 Also see more references:
-* https://msdn.microsoft.com/en-us/powershell/wmf/oneget_cmdlets.
+* https://github.com/PowerShell/PowerShell-Docs/blob/staging/wmf/5.0/oneget_cmdlets.md
 * https://technet.microsoft.com/en-us/library/mt422622.aspx
 
 ### Get a list of package providers on your machine
