@@ -159,11 +159,19 @@ Version    Name                                Repository           Description
 
 ##  What should I do if Update-Module Azure fails?
 
-It is reported that `Update-Module Azure` fails on some machines. We are still investigating the cause. However follow 
-the steps below, you will be able to update the Azure module.
+It is reported that `Update-Module Azure` fails on some machines. Based on our investigation,
+it is something to do with the networking connection. 
+Recently we updated NuGet provider so that it can reliably download packages. 
+You can follow the steps below to install the latest build of NuGet provider and then update the Azure module.
 ```PowerShell
 - Install-PackageProvider NuGet -RequiredVersion 2.8.5.206 -Force
 - Launch new PowerShell Console
 - Update-Module Azure -Verbose
 
 ```
+##  How can I clean up all OneGet providers?
+
+- close all PowerShell console
+- delete everything under $env:ProgramFiles\PackageManagement\ReferenceAssemblies 
+- delete everything under $env:LOCALAPPDATA\PackageManagement\ProviderAssemblies
+- re-launch PowerShell console
