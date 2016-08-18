@@ -175,3 +175,53 @@ You can follow the steps below to install the latest build of NuGet provider and
 - delete everything under $env:ProgramFiles\PackageManagement\ReferenceAssemblies 
 - delete everything under $env:LOCALAPPDATA\PackageManagement\ProviderAssemblies
 - re-launch PowerShell console
+
+## Samples working with authentication
+```PowerShell
+# Register a repository with authenticated feed.
+# Here -Credential parameter is used for validating the specified SourceLocation
+# $Credential value is not persisted to the PSRepositories file
+Register-PSRepository -Name $RepositoryName `
+                      -SourceLocation $SourceLocation `
+                      -Credential $Credential
+
+# Find a module from an authenticated repository
+Find-Module -Name ContosoModule -Credential $Credential
+
+# Save a module from an authenticated repository
+Save-Module -Name FabrikamModule -Credential $Credential -Path C:\MyLocalModules
+
+# Install a module from an authenticated repository
+Find-Module -Name ContosoModule -Credential $Credential | Install-Module -Credential $Credential
+Install-Module -Name FabrikamModule -Credential $Credential
+
+# Update the installed modules
+Update-Module -Credential $Credential
+
+# Set repository with authenticated feed for publishing the modules
+# Here -Credential parameter is used for validating the specified PublishLocation
+# $Credential value is not persisted to the PSRepositories file
+# For publishing to an authenticated feed, you must add the $SourceLocation as a source with the NuGe.exe.
+Set-PSRepository -Name $RepositoryName `
+                 -PublishLocation $PublishLocation `
+                 -Credential $Credential
+                 
+
+# Publish a module to the authenticated feed
+Publish-Module -Name FabrikamServerModule -Repository $RepositoryName -Credential $Credential -NuGetApiKey VSTS
+
+
+# Similar UX for authenticated feeds in script cmdlets as well 
+
+# PackageManagement cmdlets
+Register-PackageSource -ProviderName PowerShellGet -Credential $Credential -Name $RepositoryName -Location $SourceLocation
+Find-Package -ProviderName powershellget -Credential $Credential -Source $RepositoryName -verbose
+Install-Package -ProviderName powershellget -Credential $Credential -Source $RepositoryName -verbose -name contoso 
+```
+
+## Sample usage with proxy
+
+OneGet now takes proxy parameters: -ProxyCredential and -Proxy. Using these parameters, you can specify proxy url and proxy credential to OneGet cmdlets (by default, we use the system proxy settings). For example:
+```PowerShell
+Find-Package -Source http://www.nuget.org/api/v2/ -Proxy http://www.myproxyserver.com -ProxyCredential (Get-Credential)
+```
