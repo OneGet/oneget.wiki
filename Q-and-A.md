@@ -79,7 +79,7 @@ $env:ProgramFiles\PackageManagement\ProviderAssemblies\nuget  or  $env:LOCALAPPD
 3.	Copy the binaries to a folder or network share location that the intranet computer can access. Let’s say ```\\sharedserver\NuGet\Microsoft.PackageManagement.NuGetProvider.dll```.
 4.	Go to your machine that does not have the internet. You can use Find-PackageProvider -Source \\sharedserver\NuGet to find the NuGet provider and then use InstallPackageProivder -Source \\sharedserver\NuGet to install it. 
 
-5.	The other workaround is that, you simply copy the Microsoft.PackageManagement.NuGetProvider.dll to your machine without Internet connection under ```$env:ProgramFiles\PackageManagement\ReferenceAssemblies\<ProviderName>\<ProviderVersion>```
+5.	The other workaround is that, you simply copy the Microsoft.PackageManagement.NuGetProvider.dll to your machine without Internet connection under ```$env:ProgramFiles\PackageManagement\ProviderAssemblies\<ProviderName>\<ProviderVersion>```
 
 6.	Launch PowerShell session and type Get-PackageProvider, you should see NuGet provider is listed.
 
@@ -172,7 +172,7 @@ You can follow the steps below to install the latest build of NuGet provider and
 ##  How can I clean up all OneGet providers?
 
 - close all PowerShell console
-- delete everything under $env:ProgramFiles\PackageManagement\ReferenceAssemblies 
+- delete everything under $env:ProgramFiles\PackageManagement\ProviderAssemblies
 - delete everything under $env:LOCALAPPDATA\PackageManagement\ProviderAssemblies
 - re-launch PowerShell console
 
