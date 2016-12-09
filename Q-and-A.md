@@ -1,13 +1,13 @@
-## What is PackageManagement(aka OneGet)?
-OneGet a unified package management interface component with a set of managed and native APIs, a set of PowerShell cmdlets, and a WMI provider. The component accepts both Microsoft-provided and 3rd party-provided plugins which extend the functionality for a given package type.
+## What is PackageManagement (aka OneGet)?
+OneGet is a unified package management interface component with a set of managed and native APIs, a set of PowerShell cmdlets, and a WMI provider. The component accepts both Microsoft-provided and 3rd party-provided plugins which extend the functionality for a given package type.
 
 ## What are major components in OneGet?
 
 * *OneGet Core* – Provides the unified interface for software discovery, installation and inventory (SDII). Handles the loading and multiplexing of plugin providers and provides isolation for them.  Exposes APIs for package management providers to access common features. Defines a set of APIs that host applications should implement when consuming the library.
 
-* *OneGet PowerShell Module*– implements a set of PowerShell cmdlets that give users access to the functionality of the OneGet Core.
+* *OneGet PowerShell Module* – implements a set of PowerShell cmdlets that give users access to the functionality of the OneGet Core.
 
-* *Multiple providers*– PowerShellGet, Programs, MSI, and MSU are in the inbox providers in Win10 and WMF5.0 RTM. And there number of providers contributed by the Community in the http://www.PowerShellGallery.com. Plus several c# based providers in OneGet blob such as nugetprovider.  You can use find-packageprovider to find what providers out there.
+* *Multiple providers* – PowerShellGet, Programs, MSI, and MSU are "in the box" providers in Win10 and WMF5.0 RTM. And there are a number of providers contributed by the Community in the http://www.PowerShellGallery.com. Plus several c# based providers in OneGet blob such as nugetprovider.  You can use find-packageprovider to find what providers out there.
 
 ## Getting started with writing a OneGet provider in PowerShell
 You can download the sample PowerShell PackageManagement provider, [MyAlbum](https://www.powershellgallery.com/packages/MyAlbum/), as a baseline and add your basic logic there.
