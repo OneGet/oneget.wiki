@@ -225,3 +225,11 @@ OneGet now takes proxy parameters: -ProxyCredential and -Proxy. Using these para
 ```PowerShell
 Find-Package -Source http://www.nuget.org/api/v2/ -Proxy http://www.myproxyserver.com -ProxyCredential (Get-Credential)
 ```
+
+Here is the list of target servers to be whitelisted in the proxy server for installing the modules from www.powershellgallery.com.
+
+- oneget.org
+- go.microsoft.com
+- az818661.vo.msecnd.net
+- www.powershellgallery.com
+- devopsgallerystorage.blob.core.windows.net
