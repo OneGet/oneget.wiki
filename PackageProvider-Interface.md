@@ -1,4 +1,4 @@
-###Overview (c#)###
+## Overview (c#)
 To create your own provider, download the sdk https://github.com/OneGet/ProviderSdk, add your business logic and test it. Once you are ready for others to consume your provider, you may follow the guidance  https://github.com/OneGet/oneget/wiki/How-to-submit-your-provider to submit it. You may also try out a sample C# based provider: https://github.com/OneGet/NuGetProvider.
 
 A PackageManagement `PackageProvider` that is implemented in C# must expose functions with signatures that match the following:
@@ -23,7 +23,7 @@ void UninstallPackage(string fastPackageReference, Request request)
 
 ```
 
-###Overview (PowerShell)###
+## Overview (PowerShell)
 
 For the PowerShell based package provider, you may try out a sample PowerShell based provider: https://github.com/OneGet/MyAlbum-Sample-Provider.
 A PackageManagement `PackageProvider` that is implemented in PowerShell must be written as a module that exposes functions with signatures that match the following:
