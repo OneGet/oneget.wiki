@@ -47,4 +47,6 @@ PowerShellGet provider only works with http://www.powershellgallery.com/api/v2/ 
 Register-PackageSource -Name chocolateysource -Location "https://chocolatey.org/api/v2/" –ProviderName Chocolatey
 ```
 
+#### Why am I getting an error saying import-module could not load file or assembly?
 
+If you are running Windows 7 or Windows Server 2008 and you want to upgrade to the latest version of PowerShellGet or PackageManagement, manually delete dlls under the top level folder C:\Program Files\WindowsPowerShell\Modules\PackageManagement\ and restart PowerShell. 
