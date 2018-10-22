@@ -214,9 +214,13 @@ Publish-Module -Name FabrikamServerModule -Repository $RepositoryName -Credentia
 # Similar UX for authenticated feeds in script cmdlets as well 
 
 # PackageManagement cmdlets
+
 Register-PackageSource -ProviderName PowerShellGet -Credential $Credential -Name $RepositoryName -Location $SourceLocation
 Find-Package -ProviderName powershellget -Credential $Credential -Source $RepositoryName -verbose
 Install-Package -ProviderName powershellget -Credential $Credential -Source $RepositoryName -verbose -name contoso 
+
+See https://github.com/OneGet/oneget/issues/341#issuecomment-406417706 for more details.
+
 ```
 
 ## Sample usage with proxy
