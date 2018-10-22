@@ -219,9 +219,10 @@ Register-PackageSource -ProviderName PowerShellGet -Credential $Credential -Name
 Find-Package -ProviderName powershellget -Credential $Credential -Source $RepositoryName -verbose
 Install-Package -ProviderName powershellget -Credential $Credential -Source $RepositoryName -verbose -name contoso 
 
+```
+
 See https://github.com/OneGet/oneget/issues/341#issuecomment-406417706 for more details.
 
-```
 
 ## Sample usage with proxy
 
