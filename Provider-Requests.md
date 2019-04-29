@@ -1,6 +1,6 @@
 ### OneGet is a package management aggregator.
 
-In order to fill out the goal of comprehensive package management in Windows, we need to come up with a list of package providers (types of existing package managers) that we'd like to see plugins created for OneGet for.
+In order to fill out the goal of comprehensive package management in Windows, Linux and MacOS, we need to come up with a list of package providers (types of existing package managers) that we'd like to see plugins created for OneGet for.
 
 The list starts off fairly easy, but we need to get as much of these captured as possible.
 
@@ -46,5 +46,9 @@ Azure Gallery | unassigned | (none) | Azure Gallery (?).
 Windows Features| unassigned | (none) | Windows Features (ie, CBS or DISM).?
 SCCM | unassigned | (none) | System Center Config Manager packages 
 Firefox addons | unassigned | (none) | Install addons for browser and/or default/selected profile 
+[chrome web store](https://chrome.google.com/webstore/) | unassigned | (none) | Install extensions and themes for Google Chrome
+[apt](https://salsa.debian.org/apt-team/apt/blob/master/README.md)/[dpkg](https://www.dpkg.org/) | unassigned | (none) | package manager for Debian based Linux distributions
+[yum](http://yum.baseurl.org/)/[rpm](https://rpm.org/) | unassigned | (none) | package manager for Red Hat based/related Linux distributions
+[pacman](https://www.archlinux.org/pacman/) | unassigned | (none) | package manager for Arch based Linux distributions, also used for [MSYS2](https://www.msys2.org/) on Windows
 
 ``` markdown
