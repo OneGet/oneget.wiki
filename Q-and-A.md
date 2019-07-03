@@ -228,7 +228,7 @@ See https://github.com/OneGet/oneget/issues/341#issuecomment-406417706 for more 
 
 OneGet now takes proxy parameters: -ProxyCredential and -Proxy. Using these parameters, you can specify proxy url and proxy credential to OneGet cmdlets (by default, we use the system proxy settings). For example:
 ```PowerShell
-Find-Package -Source http://www.nuget.org/api/v2/ -Proxy http://www.myproxyserver.com -ProxyCredential (Get-Credential)
+Find-Package -Source https://www.nuget.org/api/v2/ -Proxy http://www.myproxyserver.com -ProxyCredential (Get-Credential)
 ```
 
 Here is the list of target servers to be whitelisted in the proxy server for installing the modules from www.powershellgallery.com.
