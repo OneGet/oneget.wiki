@@ -77,7 +77,7 @@ Under the system without internet connection, you need to find a machine that ha
 $env:ProgramFiles\PackageManagement\ProviderAssemblies\nuget  or  $env:LOCALAPPDATA\PackageManagement\ProviderAssemblies\nuget.
 ```
 3.	Copy the binaries to a folder or network share location that the intranet computer can access. Let’s say ```\\sharedserver\NuGet\Microsoft.PackageManagement.NuGetProvider.dll```.
-4.	Go to your machine that does not have the internet. You can use Find-PackageProvider -Source \\sharedserver\NuGet to find the NuGet provider and then use InstallPackageProivder -Source \\sharedserver\NuGet to install it. 
+4.	Go to your machine that does not have the internet. You can use Find-PackageProvider -Source \\sharedserver\NuGet to find the NuGet provider and then use Install-PackageProvider -Source \\sharedserver\NuGet to install it. 
 
 5.	The other workaround is that, you simply copy the Microsoft.PackageManagement.NuGetProvider.dll to your machine without Internet connection under ```$env:ProgramFiles\PackageManagement\ProviderAssemblies\<ProviderName>\<ProviderVersion>```
 
